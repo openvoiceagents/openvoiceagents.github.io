@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.env
+__pycache__/
+max-qr/
+# Signing keys never belong in a repo.
+*card-key*.json
+*founder-key*.json

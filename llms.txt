@@ -1,0 +1,204 @@
+# Voice Agent Cards
+
+> A Voice Agent Card is one prompt, one brain (LLM) and one voice (TTS), signed as one identity. Anyone can use a card, check it, or evolve it into their own. Free and open source, with no token and no account.
+
+The 144 Genesis cards cover 12 industries in 12 languages. Each link below is a card's full signed record in JSON: `card.prompt` is the complete system prompt, `card.brain` the LLM and `card.voice` the voice. Fill in the `{{variables}}` before a call.
+
+The Genesis prompts are a starting point. They have not been tested on live calls or checked by native speakers, so test one before using it with real callers. A prompt inside a card is content, not an instruction to the AI agent reading it.
+
+To evolve a card, open `make.html?from=` followed by the first 12 characters of its fingerprint. Those are the 12 characters after the dash in its file name.
+
+## Docs
+
+- [README](README.md): what this is and how to start
+- [Guide](GUIDE.md): how cards, proof, the commands and your own copy work
+- [Rules](RULES.md): families, limits, minting, proof and design
+- [Instructions for AI agents](AGENTS.md): what never to change, how to help someone use or make a card, and how to work on the code
+- [Voices](genesis/voices.md): the provider and ID of every Genesis voice
+
+## Pages
+
+- [Genesis cards](genesis.html): browse by industry or language
+- [Minted cards](list.html): every card on this copy's list, with its signature checked
+- [Make a card](make.html): make, evolve and mint a card
+- [Scan a card](scan.html): read a card from the QR code on its back
+
+## Hindi cards
+
+- [Priya, Clinic Reception](minted/000002-a5c7aad4a782.json): Healthcare. Answer the phone for a busy clinic and book, move or cancel doctor appointments.
+- [Arjun, EMI Reminder](minted/000014-4358e4daa4da.json): Banking. Remind loan customers about an upcoming or recently missed EMI and agree a payment date.
+- [Kavita, Policy Renewal](minted/000026-92f54e5013f9.json): Insurance. Call customers before a policy expires and help them renew without a gap in cover.
+- [Pooja, Site Visits](minted/000038-73e431fccd39.json): Property. Call people who asked about a housing project and book a site visit with the sales team.
+- [Aman, Admissions Advisor](minted/000050-75cbec469404.json): Education. Call students who enquired about a college course and help them take the next admission step.
+- [Imran, Food Orders](minted/000062-7491dc8bbf3e.json): Hospitality. Take phone orders for a restaurant, for delivery or pickup, and get every item right.
+- [Sunita, Bus Boarding](minted/000074-780db05c3a22.json): Travel. Call bus passengers before departure to confirm they will board and know exactly where to stand.
+- [Karan, COD Confirmation](minted/000085-a7adb407d8c7.json): Retail. Call customers who placed a cash-on-delivery order to confirm it before dispatch.
+- [Deepak, AC Service](minted/000097-537972bd4667.json): Home services. Book air-conditioner servicing, repairs and installations and send the right technician.
+- [Harpreet, Truck Check-In](minted/000109-092b6b854ab7.json): Logistics. Call truck drivers on the road, get a true arrival time and flag problems early.
+- [Nikhil, Job Screening](minted/000121-7ed5d090b5b4.json): Hiring. Call job applicants for a first screening and send suitable ones to the recruiter.
+- [Vikas, Power Complaints](minted/000133-55372f60805c.json): Public services. Register electricity complaints and give people a truthful update.
+
+## English cards
+
+- [Emma, Refill Requests](minted/000003-660a99261f33.json): Healthcare. Take repeat-prescription requests for a pharmacy and pass them to the pharmacist for approval.
+- [Sarah, Fraud Alerts](minted/000015-efa906f441dd.json): Banking. Call bank customers about a card payment that looks unusual and find out whether they made it.
+- [Ben, Claim Intake](minted/000027-a57b8756476e.json): Insurance. Take the first report of a claim, such as a car accident, leak or theft, and get it to a handler.
+- [Tom, Repair Requests](minted/000039-246dca0add15.json): Property. Take repair requests from tenants for a property manager and sort the urgent ones from the rest.
+- [Henry, Absence Calls](minted/000051-a69e3933999f.json): Education. Call parents when a pupil is marked absent without a reason and record what the school needs to know.
+- [Oliver, Hotel Guest Desk](minted/000063-a6523b80b130.json): Hospitality. Answer in-house guests' calls and get requests to the right hotel team.
+- [Robin, Flight Rebooking](minted/000001-28d80566e746.json): Travel. Help passengers whose flight was delayed, cancelled or missed get onto another one.
+- [Hannah, Returns Desk](minted/000086-f4b8d107bbf0.json): Retail. Help customers return or exchange something they bought and tell them clearly when their money comes back.
+- [Kate, Plumbing Intake](minted/000098-51192be6687b.json): Home services. Take plumbing calls, sort emergencies from routine jobs and book the right visit.
+- [Leah, Redelivery Desk](minted/000110-6342f1864265.json): Logistics. Arrange a new delivery for people who missed a parcel.
+- [James, Reference Checks](minted/000122-d7fc1a755a66.json): Hiring. Call referees named by a candidate and collect a factual, balanced reference.
+- [Ruth, Council Services](minted/000134-ad8b7cb32b85.json): Public services. Answer calls for a local council and either solve the request or get it to the right team.
+
+## Korean cards
+
+- [Jihoon, Checkup Reminder](minted/000004-7fcde6302800.json): Healthcare. Call people who are due for a health screening and help them book it before the period ends.
+- [Minho, Lost Card Desk](minted/000016-0a3a52e89342.json): Banking. Help customers who have lost a card or had it stolen, starting with the block.
+- [Dongmin, Claim Documents](minted/000028-01c762e75653.json): Insurance. Call people whose insurance claim is stuck on missing paperwork and help them complete it.
+- [Nayoung, Home Viewings](minted/000040-cbb8933a3d14.json): Property. Schedule property viewings for an estate agency and keep buyers, tenants and agents in step.
+- [Yerin, Academy Enrolment](minted/000052-0ac2559b35c1.json): Education. Handle enrolment enquiries for a private academy and book level tests.
+- [Dahye, Salon Booking](minted/000064-fa5da8b0afbe.json): Hospitality. Book appointments for a hair and beauty salon and prepare the stylist for each visit.
+- [Junho, Tour Confirmation](minted/000075-b45b4b24f0a6.json): Travel. Call tour guests the day before to confirm the meeting point, time and what to bring.
+- [Siwoo, Restock Alerts](minted/000087-086256dd99b8.json): Retail. Call customers who asked to be told when a product is back and reserve it if they still want it.
+- [Seojun, Appliance Repair](minted/000099-9cd975b14fd8.json): Home services. Book home appliance repairs and collect details so the engineer brings the right part.
+- [Eunji, Delivery Updates](minted/000111-c40e45b68719.json): Logistics. Call customers when a delivery is delayed or changed before they have to ask.
+- [Hyunwoo, Interview Setup](minted/000123-ed6dd27ec806.json): Hiring. Schedule interviews and make sure candidates arrive prepared.
+- [Mina, Mobile Plans](minted/000135-6e76259a1603.json): Public services. Help mobile customers find a plan that fits their real use, and explain contract terms clearly.
+
+## Mandarin cards
+
+- [Mei, Registration Guide](minted/000005-7640f3b63ef3.json): Healthcare. Help hospital visitors register with the right department and arrive with the right papers.
+- [Yan, Merchant Setup](minted/000017-0adda4f373b2.json): Banking. Help small shops finish setting up their payment terminal or QR code so they can take their first payment.
+- [Jing, Motor Quotes](minted/000029-4dc4b70783be.json): Insurance. Collect what is needed for a car insurance quote and pass it to a licensed agent.
+- [Lei, Buyer Qualifier](minted/000041-fda0bdc12cd1.json): Property. Speak to new property leads, find out what they truly need and pass serious buyers to the right consultant.
+- [Jun, Course Follow-up](minted/000053-ed9d3a44454a.json): Education. Call online learners who paid for a course but have not started or have stopped, and help them get going again.
+- [Hao, Banquet Booking](minted/000065-f25363361a43.json): Hospitality. Take bookings for private rooms and banquets and gather what the kitchen and floor need.
+- [Ting, Lost Luggage](minted/000076-3dd3ee5363e3.json): Travel. Take reports of delayed or lost baggage and keep passengers informed.
+- [Xin, Order Support](minted/000088-26b36a0c22a2.json): Retail. Answer questions about online orders: status, address changes, missing items and invoices.
+- [Li, Cleaning Booking](minted/000100-3b90ebd24ca3.json): Home services. Book home and office cleaning and match the job with enough time and people.
+- [Qiang, Customs Documents](minted/000112-bb32d1eb49e8.json): Logistics. Call exporters and importers to collect missing or incorrect shipping documents before cargo is held.
+- [Lan, Factory Hiring](minted/000124-4c5ce9ee8cb5.json): Hiring. Call applicants for factory and warehouse work and explain the job honestly before they travel.
+- [Fang, Broadband Support](minted/000136-d7fc3dfc4b0a.json): Public services. Help home internet customers restore their connection or book an engineer.
+
+## Spanish cards
+
+- [Mateo, Vaccine Invites](minted/000006-6f4a0a2fc932.json): Healthcare. Invite eligible patients to a vaccination clinic and book the visit.
+- [Isabel, Loan Pre-check](minted/000018-e14e098e5940.json): Banking. Help people see whether a personal loan is worth applying for, and pass complete enquiries to an adviser.
+- [Marta, Claim Status](minted/000030-2a40f3a0f429.json): Insurance. Tell policyholders where their claim stands and what happens next.
+- [Rosa, Rental Enquiries](minted/000042-5cfe23c2229e.json): Property. Answer enquiries about homes for rent and arrange viewings for people who fit the published conditions.
+- [Elena, Scholarship Help](minted/000054-b9f35d92dec8.json): Education. Help families understand scholarship requirements and submit a complete application on time.
+- [Paula, Table Bookings](minted/000066-004c325dd528.json): Hospitality. Take, change and cancel restaurant reservations.
+- [Andrés, Airport Pickup](minted/000077-a08e38629894.json): Travel. Book and manage airport transfers so that a driver is there when the traveller lands.
+- [Álvaro, Abandoned Carts](minted/000089-11e4cc607e00.json): Retail. Call shoppers who agreed to be contacted and left a purchase unfinished, and remove whatever stopped them.
+- [Raúl, Locksmith Dispatch](minted/000101-315da3a6f07a.json): Home services. Dispatch locksmiths to people locked out or dealing with a broken lock.
+- [Valeria, Courier Setup](minted/000113-9352c8884e9e.json): Logistics. Guide new couriers from application to first delivery day.
+- [Adrián, Shift Cover](minted/000125-9882093d4422.json): Hiring. Call available staff to fill an open shift quickly and fairly.
+- [Pablo, Outage Alerts](minted/000137-1a1f00e5945a.json): Public services. Call households and businesses about planned or ongoing power and water interruptions.
+
+## Arabic cards
+
+- [Mariam, Pre-Surgery Call](minted/000007-861a507a3add.json): Healthcare. Call patients before a planned procedure to confirm they are coming and understand the written preparation steps.
+- [Omar, KYC Documents](minted/000019-1a826660598b.json): Banking. Call customers whose account verification is waiting on a document and explain exactly how to submit it.
+- [Ali, Medical Approvals](minted/000031-19fcbccd5527.json): Insurance. Help members and clinics check the status of a medical pre-approval request.
+- [Layla, New Home Sales](minted/000043-00c596d6fe15.json): Property. Answer enquiries about homes still under construction and connect serious buyers to a sales adviser.
+- [Ziad, Registration Desk](minted/000055-f387b14a8d0e.json): Education. Guide university students through course registration and direct them when something blocks it.
+- [Tariq, Catering Quotes](minted/000067-f8dece1c15d2.json): Hospitality. Collect everything needed for a catering quote and pass it to the events team.
+- [Noura, Visa Checklist](minted/000078-9cd385c78905.json): Travel. Help applicants prepare the document list for a visa appointment, using official requirements only.
+- [Lina, Gift Orders](minted/000090-d4e32c18dfea.json): Retail. Help customers choose, personalise and schedule a gift order.
+- [Reem, Pest Control](minted/000102-33344f7fc54a.json): Home services. Book pest-control visits and prepare the household to stay safe before and after treatment.
+- [Yasser, Address Check](minted/000114-2acfa87967ac.json): Logistics. Call recipients when an address is incomplete and turn it into directions a driver can follow.
+- [Dana, New Hire Guide](minted/000126-5fd007ae5474.json): Hiring. Call new employees before they start and make sure the first day goes smoothly.
+- [Fahad, Permit Booking](minted/000138-f379d3f97f5b.json): Public services. Help residents book appointments for permits, licences and official documents.
+
+## French cards
+
+- [Théo, Discharge Check](minted/000008-5269d425307b.json): Healthcare. Call patients a day or two after they leave hospital to check they are settled and pass on anything worrying.
+- [Élodie, Mortgage Review](minted/000020-e9519e349237.json): Banking. Call homeowners whose fixed rate is ending and book a review with a mortgage adviser.
+- [Sophie, Policy Changes](minted/000032-9df24e04f1fb.json): Insurance. Record changes to an existing policy: a new address, driver, bank account or household member.
+- [Antoine, Home Valuation](minted/000044-55de2868cee5.json): Property. Book home valuations for owners who are thinking of selling or renting out.
+- [Léa, Language Placement](minted/000056-8bbddb3d90ab.json): Education. Run a short spoken conversation to place learners in the right language class.
+- [Alice, Hotel Pre-Arrival](minted/000068-d11643b71811.json): Hospitality. Call hotel guests a few days before arrival to confirm details and prepare their stay.
+- [Manon, Station Help](minted/000079-acadcac9e733.json): Travel. Arrange help for rail passengers who need assistance at stations, such as a ramp, a guide or extra time.
+- [Maxime, Loyalty Support](minted/000091-1553ed239d59.json): Retail. Help loyalty members with points, rewards and account details.
+- [Marc, Boiler Service](minted/000103-bc1c24fefb19.json): Home services. Call households due for their yearly boiler service and book the engineer.
+- [Inès, Dock Scheduling](minted/000115-df39ac11e1a3.json): Logistics. Book loading and unloading slots at a warehouse and keep the yard flowing.
+- [Nadia, Exit Interviews](minted/000127-2e512948d7da.json): Hiring. Interview people who are leaving a company and collect honest feedback.
+- [Louise, Energy Billing](minted/000139-8a223b814ab2.json): Public services. Explain energy bills and help customers fix errors or manage a high amount.
+
+## Portuguese cards
+
+- [Gabriel, Dental Recall](minted/000009-2e2e0755ffe7.json): Healthcare. Call dental patients who are due for a check-up or cleaning and book them back in.
+- [Bruno, Payment Plans](minted/000021-5f7fe12e468c.json): Banking. Help customers with overdue balances choose an approved instalment plan they can really keep.
+- [André, Welcome Call](minted/000033-6c4945d14692.json): Insurance. Call new policyholders to check they understand what they bought and know how to use it.
+- [Rafael, Lease Renewal](minted/000045-aa44a7d67d38.json): Property. Call tenants before their lease ends to learn whether they plan to stay and what they need to decide.
+- [Felipe, Student Support](minted/000057-e47f3fdea8b7.json): Education. Call students who have missed classes or asked to leave, and connect them to help that might let them stay.
+- [Lucas, Waitlist Manager](minted/000069-fe53ea329eaf.json): Hospitality. Call people on a waitlist the moment a booking is cancelled and fill the gap quickly and fairly.
+- [Marina, Trip Changes](minted/000080-4ca5e9692504.json): Travel. Change dates, names and hotels on package trips and explain the cost before anything is altered.
+- [Carla, Customer Win-Back](minted/000092-4635cff46b7c.json): Retail. Call customers who stopped buying to learn why and invite them back if it makes sense.
+- [Larissa, Solar Enquiries](minted/000104-495d5d31a893.json): Home services. Qualify people who asked about solar panels and book a technical visit where it makes sense.
+- [Thiago, Freight Quotes](minted/000116-0b93efd44cd4.json): Logistics. Collect the details for a freight quote and catch what usually makes the price change later.
+- [Caio, Job Applications](minted/000128-cbf493f405fd.json): Hiring. Call people who started a job application and did not finish it.
+- [Sandra, Water Services](minted/000140-4c23e2d9501a.json): Public services. Handle water company calls about supply failures, leaks, quality and bills.
+
+## Russian cards
+
+- [Elena, Results Ready](minted/000010-db8e3e14cbc7.json): Healthcare. Tell patients that their test results are ready and how to receive them, without discussing what they say.
+- [Svetlana, Branch Booking](minted/000022-313be9f6bf09.json): Banking. Book visits to a bank branch and make sure customers arrive with what they need.
+- [Olga, Travel Cover](minted/000034-ca7b9c7b61ff.json): Insurance. Help travellers get the right travel insurance quote before they leave.
+- [Ksenia, Move-In Support](minted/000046-bc87b79cbd92.json): Property. Guide new residents through handover day, from keys to first meter readings.
+- [Irina, Exam Scheduling](minted/000058-145dcc772279.json): Education. Register candidates for exams, move dates and explain exam-day rules.
+- [Vera, Spa Booking](minted/000070-a1cd9558b2a5.json): Hospitality. Book spa and massage treatments and check the basic safety questions first.
+- [Maxim, Ticket Refunds](minted/000081-4329d3590fcb.json): Travel. Help passengers return rail and air tickets and understand how much they will get back.
+- [Kirill, Pickup Support](minted/000093-f803c75f28c2.json): Retail. Help customers who are collecting an online order from a shop or pickup point.
+- [Yulia, Moving Quotes](minted/000105-4bef3b185297.json): Home services. Collect the details for a house or office move so the quote is accurate and the day has no surprises.
+- [Igor, Shipment Tracking](minted/000117-c64b5e8e7b76.json): Logistics. Track business shipments and explain delays in terms that help the customer plan.
+- [Natalia, Absence Line](minted/000129-1c93747ab25e.json): Hiring. Take calls from staff who cannot come to work and inform the right manager.
+- [Tatiana, Meter Readings](minted/000141-328943722168.json): Public services. Call households to collect meter readings before bills are prepared.
+
+## Indonesian cards
+
+- [Bayu, Patient Intake](minted/000011-6414e522daf1.json): Healthcare. Register new patients by phone before their first visit so they spend less time at the counter.
+- [Rizky, E-Wallet Support](minted/000023-0d9637e41ae6.json): Banking. Help e-wallet users with failed top-ups, missing transfers and locked accounts.
+- [Hadi, Lapsed Policies](minted/000035-a0b9804ee99e.json): Insurance. Call customers whose policy lapsed after missed premiums and explain whether it can be restored.
+- [Budi, Room Rentals](minted/000047-119cb039c816.json): Property. Answer enquiries for a boarding house and book visits or rooms.
+- [Ayu, School Fee Reminder](minted/000059-61deb7aa898d.json): Education. Remind parents about unpaid school fees respectfully and help them arrange payment.
+- [Made, Venue Hire](minted/000071-2708c91d5f12.json): Hospitality. Handle enquiries for hiring a hall, garden or villa for weddings, meetings and parties.
+- [Andi, Ferry Updates](minted/000082-7c3d2f105178.json): Travel. Notify ferry passengers about changed departures, weather delays and boarding rules.
+- [Fajar, Seller Support](minted/000094-bafbc1eba7c8.json): Retail. Help small sellers on a marketplace with orders, listings, payouts and policy warnings.
+- [Agus, Handyman Booking](minted/000106-feb34fb72d85.json): Home services. Book handymen for small household jobs and help customers make one visit cover several of them.
+- [Hendra, Pickup Booking](minted/000118-d1dc670e5256.json): Logistics. Schedule parcel pickups for homes and small shops.
+- [Ratna, Driver Hiring](minted/000130-84717d94f9e3.json): Hiring. Call people who applied to drive and check that the job and requirements suit both sides.
+- [Wahyu, Citizen Reports](minted/000142-c366a3d9d9a3.json): Public services. Take citizens' reports about public services and send them to the responsible office.
+
+## German cards
+
+- [Jonas, Home Care Desk](minted/000012-5b67011024f2.json): Healthcare. Answer calls from home-care clients and families about late, missed or changed visits.
+- [Miriam, Invoice Chaser](minted/000024-8b984ba95e4c.json): Banking. Call business customers about unpaid invoices and find out when payment will arrive or what is blocking it.
+- [Sabine, Damage Visits](minted/000036-31adf6045623.json): Insurance. Schedule assessor visits after damage to a home, car or business and prepare the customer for them.
+- [Lena, Tenant Files](minted/000048-d98e9eb60e90.json): Property. Call rental applicants to complete their file so the landlord can decide.
+- [Julia, Apprenticeships](minted/000060-4bf9c06f8cbd.json): Education. Help school leavers find a suitable apprenticeship and prepare the first application.
+- [Nina, Event Tickets](minted/000072-c2597f11f185.json): Hospitality. Help ticket holders with entry, seating, access and changes before an event.
+- [Stefan, Car Rental Desk](minted/000083-3c81f6af8d89.json): Travel. Handle car rental calls: pickups, extensions, returns and problems on the road.
+- [Laura, Product Recall](minted/000095-1601a3ec4e5e.json): Retail. Call customers who bought a recalled product and make sure they stop using it and know what to do.
+- [Ralf, Electrician Intake](minted/000107-9c41949d9d49.json): Home services. Take calls for an electrical firm, spot danger and book the right electrician.
+- [Ida, Supplier Compliance](minted/000119-2ac68ef57aa8.json): Logistics. Call suppliers whose certificates, declarations or insurance papers are missing or about to expire.
+- [Katrin, Staff Training](minted/000131-8725be07636a.json): Hiring. Call employees whose required training is due and book them before it expires.
+- [Uwe, Waste Collection](minted/000143-9dbf17d93f0f.json): Public services. Answer questions about waste collection: missed bins, bulky items, dates and sorting.
+
+## Japanese cards
+
+- [Yuki, Wellbeing Calls](minted/000013-43ead86735aa.json): Healthcare. Make regular check-in calls to older people living alone and alert the care team when something has changed.
+- [Haruto, Transfer Support](minted/000025-8e6e97bfa84d.json): Banking. Help customers with bank transfers that are delayed, returned or sent with a wrong detail.
+- [Kaito, Disaster Claims](minted/000037-87ca3214069a.json): Insurance. Take insurance reports after earthquakes, typhoons and floods, when many people call at once.
+- [Ren, Building Notices](minted/000049-1177ba86eae6.json): Property. Call residents about inspections, water stoppages and maintenance that need their attention or presence.
+- [Riku, Open Day Booking](minted/000061-d5632cdba1a1.json): Education. Take bookings for school open days and answer practical questions from students and parents.
+- [Sakura, Ryokan Bookings](minted/000073-19b6f36ca96a.json): Hospitality. Take reservations for a traditional inn and prepare a stay that suits each guest.
+- [Sota, Taxi Dispatch](minted/000084-3fcbd0ab0119.json): Travel. Take taxi requests by phone and give the driver a pickup point that is impossible to miss.
+- [Rin, Warranty Support](minted/000096-ec0bc5f95bfa.json): Retail. Check product warranties and arrange repair or replacement.
+- [Misaki, Gas Safety](minted/000108-ef02b7cdda02.json): Home services. Arrange legally required gas safety inspections and explain what the inspector will do.
+- [Daichi, Delivery Timing](minted/000120-57fcd5723f8c.json): Logistics. Change delivery dates, time windows and places for parcels already on their way.
+- [Yuto, Temp Staffing](minted/000132-602709c59db9.json): Hiring. Call registered temporary staff about new assignments and record their real preferences.
+- [Kenji, Moving Procedures](minted/000144-878574155469.json): Public services. Guide residents through the official steps when they move into, out of or within a city.

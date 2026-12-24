@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https://*.pool.opentimestamps.org https://a.pool.eternitywall.com https://*.btc.calendar.opentimestamps.org https://*.calendar.eternitywall.com https://blockstream.info https://btcscan.org https://mempool.space; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make a card | Voice Agent Cards</title>
+<meta name="description" content="Turn an AI agent's prompt into a card.">
+<meta property="og:image" content="https://openvoiceagents.github.io/cards.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top" aria-label="Main"><a href="index.html" class="brand">Voice Agent Cards</a><a href="genesis.html">Genesis</a><a href="list.html">Minted</a><a href="scan.html">Scan</a><a href="make.html" aria-current="page">Make a card</a></nav>
+<main>
+  <section class="stage" aria-label="Your card">
+    <canvas id="card" width="720" height="1080" role="img" aria-label="Voice Agent Card"></canvas>
+    <p id="relation" class="relation" role="status"></p>
+  </section>
+  <section class="maker">
+    <h1>Turn your voice agent into a card.</h1>
+    <p class="lead">Paste an agent's prompt to see its card. It stays in your browser until you choose to share it. You can also start from one of <a href="genesis.html">the 144 Genesis cards</a>.</p>
+    <div class="starters" role="group" aria-label="Start from a Genesis example"></div>
+    <form id="form" autocomplete="off">
+      <label for="prompt">Prompt <span class="count" id="prompt-count"></span></label>
+      <textarea id="prompt" rows="9" spellcheck="false"></textarea>
+      <p id="warn" class="warn" role="alert" hidden></p>
+      <div class="two">
+        <div><label for="name">Name <span class="count" id="name-count"></span></label><input id="name"></div>
+        <div><label for="line">One line of attitude <span class="count" id="line-count"></span></label><input id="line"></div>
+        <div><label for="brain">Brain (LLM) <span class="count" id="brain-count"></span></label><input id="brain" placeholder="Model name"></div>
+        <div><label for="voice">Voice (TTS) <span class="count" id="voice-count"></span></label><input id="voice" placeholder="Voice name"></div>
+        <div><label for="voiceType">Voice type</label>
+          <select id="voiceType"><option value="deep">Deep</option><option value="soft">Soft</option><option value="bright">Bright</option><option value="neutral">Neutral</option><option value="blend">Gender neutral</option></select></div>
+        <div><label for="stt">Speech-to-text <span class="count" id="stt-count"></span></label><input id="stt" placeholder="Model name"></div>
+      </div>
+    </form>
+    <div class="actions">
+      <button id="mint" class="main" type="button">Mint this card</button>
+      <button id="save" type="button">Save image</button>
+      <button id="evolve" type="button">Evolve this card</button>
+      <button id="fresh" type="button">New family</button>
+    </div>
+    <p class="fine">Fingerprint: <code id="print"></code></p>
+  </section>
+</main>
+<dialog id="mint-box" aria-labelledby="mint-title">
+  <form id="mint-form" method="dialog">
+    <h2 id="mint-title">Mint this card</h2>
+    <p id="mint-what"></p>
+    <p id="mint-problem" class="warn" role="alert" hidden></p>
+    <div id="mint-ask">
+      <label for="minter">First minted by</label>
+      <input id="minter" maxlength="24" autocomplete="nickname" placeholder="Name people will see" aria-describedby="minter-help">
+      <p class="fine" id="minter-help">3 to 24 letters or numbers, starting with a letter.</p>
+      <p class="fine" id="key-note"></p>
+      <label class="tick"><input type="checkbox" id="ok-public"> Once I share this card, its whole prompt is public for good. Anyone may use and evolve it, as long as they credit me (CC BY 4.0).</label>
+      <label class="tick"><input type="checkbox" id="ok-honest"> It holds no private data, and it doesn't pass off a real person as genuine.</label>
+    </div>
+    <ol id="mint-steps" class="steps" aria-live="polite" hidden></ol>
+    <div class="actions">
+      <button id="mint-go" class="main" type="submit">Sign and mint</button>
+      <button id="mint-file" class="main" type="button" hidden>Download card file</button>
+      <button id="key-file" type="button">Use a key file</button>
+      <button id="key-forget" type="button" hidden>Remove key from this browser</button>
+      <button id="mint-close" type="button">Close</button>
+      <input id="key-pick" type="file" accept=".json,application/json" hidden>
+    </div>
+  </form>
+</dialog>
+<script src="core/card.js"></script>
+<script src="data/genesis.js"></script>
+<script src="vendor/noble.js"></script>
+<script src="core/mint.js"></script>
+<script src="data/minted.js"></script>
+<script src="core/rules.js"></script>
+<script src="pages/paint.js"></script>
+<script src="pages/ui.js"></script>
+<script src="pages/box.js"></script>
+<script src="pages/make-page.js"></script>
+<script src="pages/mint-page.js"></script>
+</body>
+</html>

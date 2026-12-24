@@ -1,0 +1,22 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "files": { "includes": ["**/*.js", "**/*.css", "**/*.json", "!vendor", "!data", "!minted", "!max-qr"] },
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "linter": {
+    "rules": {
+      "style": "off",
+      "complexity": "off",
+      "correctness": { "noEmptyCharacterClassInRegex": "off" },
+      "suspicious": {
+        "noApproximativeNumericConstant": "off",
+        "noAssignInExpressions": "off",
+        "noControlCharactersInRegex": "off",
+        "noGlobalAssign": "off",
+        "noMisleadingCharacterClass": "off",
+        "noRedundantUseStrict": "off",
+        "useIterableCallbackReturn": "off"
+      }
+    }
+  }
+}

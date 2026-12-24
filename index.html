@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Agent Cards</title>
+<meta name="description" content="Share a full voice AI agent stack on one card: prompt, LLM and voice. Mint yours under your own name, recorded on the Bitcoin blockchain. Free and open source.">
+<meta property="og:title" content="Voice Agent Cards">
+<meta property="og:description" content="Share a full voice AI agent stack on one card. Mint yours, recorded on the Bitcoin blockchain.">
+<meta property="og:image" content="https://openvoiceagents.github.io/cards.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top" aria-label="Main"><a href="index.html" class="brand">Voice Agent Cards</a><a href="genesis.html">Genesis</a><a href="list.html">Minted</a><a href="scan.html">Scan</a><a href="make.html">Make a card</a></nav>
+<main class="home">
+  <section class="hero">
+    <div>
+      <h1>Share a full voice AI agent stack on one card.</h1>
+      <p class="lead">Prompt, LLM and voice, packed together and ready to copy into your own setup. Mint yours under your own name, recorded on the Bitcoin blockchain.</p>
+      <div class="actions top"><a href="genesis.html" class="button main">Meet all 144</a><a href="make.html" class="button">Make your card</a></div>
+    </div>
+    <div class="show">
+      <button id="turn" class="turn" type="button" aria-pressed="false" aria-label="Flip the card">
+        <span class="faces"><canvas id="front" width="720" height="1080"></canvas><canvas id="back" width="720" height="1080"></canvas></span>
+      </button>
+      <p id="hint" role="status">Flip the card.</p>
+    </div>
+  </section>
+
+  <section class="band facts">
+    <h2>Think of a recipe card</h2>
+    <p class="lead">But for an AI agent that talks on the phone. A prompt alone gives everyone a different agent. A card packs the whole recipe into one thing you can share.</p>
+    <dl>
+      <dt>Prompt</dt><dd>What the agent says, asks and does on a call.</dd>
+      <dt>LLM and voice</dt><dd>The AI model that does the thinking, and the voice callers hear.</dd>
+      <dt>Proof</dt><dd>Who minted it, when, and which card it came from.</dd>
+    </dl>
+  </section>
+
+  <section class="band">
+    <h2>Change one thing, start a new card</h2>
+    <p class="lead">The look is drawn from the prompt, so relatives look related. The ring of marks stays the same through the whole family.</p>
+    <ol class="kin" id="kin"></ol>
+  </section>
+
+  <section class="band">
+    <h2>It starts with 144 real jobs</h2>
+    <p class="lead">Booking a clinic visit, moving a flight, chasing a late delivery. 12 industries in 12 languages, free to use and improve.</p>
+    <ul class="row" id="row"></ul>
+    <p><a href="genesis.html">See all 144</a></p>
+  </section>
+
+  <section class="band facts">
+    <h2>Nobody has to trust us</h2>
+    <dl>
+      <dt>Your browser signs it</dt><dd>With ML-DSA-65, a post-quantum signature. Your key never leaves your device.</dd>
+      <dt>Bitcoin dates it</dt><dd>For free. If two people claim the same card, the earliest time wins.</dd>
+      <dt>Anyone can run it</dt><dd>No token, no fees, no account and no server. Copy the project and keep your own list.</dd>
+    </dl>
+    <div class="actions"><a href="make.html" class="button main">Make your card</a><a href="scan.html" class="button">Scan a card</a></div>
+  </section>
+</main>
+<script src="core/card.js"></script>
+<script src="data/genesis.js"></script>
+<script src="vendor/noble.js"></script>
+<script src="core/mint.js"></script>
+<script src="data/minted.js"></script>
+<script src="core/rules.js"></script>
+<script src="pages/paint.js"></script>
+<script src="pages/ui.js"></script>
+<script src="pages/box.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="core/qr.js"></script>
+<script src="pages/back.js"></script>
+<script src="pages/home-page.js"></script>
+</body>
+</html>
