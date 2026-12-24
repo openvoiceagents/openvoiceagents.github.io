@@ -43,7 +43,7 @@
       try {
         const codes = await CardBack.fill($('back'), r, view, key, parent ? parent.dna : '');
         $('backnote').textContent = !codes ? 'This card is too long to fit, so the code links to its page.'
-          : codes > 1 ? 'The whole card is in this block. For a long prompt like this, open the back full screen and take one sharp photo.' : 'The whole card is inside this code.';
+          : codes > 1 ? 'The whole card is inside. Open full screen to scan.' : 'The whole card is inside this code.';
         ready = true; $('scan').hidden = $('save').hidden = false;
       } catch (e) { $('backnote').textContent = `The code could not be made: ${e.message}.`; }
       $('flip').disabled = false;
@@ -88,7 +88,10 @@
       $('time').disabled = false;
     };
     $('page').hidden = false;
-    CardUi.animate((t) => paintCard(x, view, t));
+    let seen = true;
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe($('card'));
+    CardUi.settle();
+    CardUi.animate((t) => { if (seen) paintCard(x, view, t); });
   }
   start().catch((e) => lost(e.message));
 })();

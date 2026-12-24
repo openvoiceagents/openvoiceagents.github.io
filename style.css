@@ -1,8 +1,9 @@
 :root{color-scheme:dark;--bg:#080A14;--panel:#12152A;--line:#2C3157;--ink:#EEEDFE;--dim:#A9ABC4;--gold:#FAC775}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1160px;margin:0 auto;padding:40px 24px 64px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;align-items:start}
-.stage{position:sticky;top:32px}
+main{max-width:1160px;margin:0 auto;padding:40px 24px 64px;display:grid;grid-template-columns:clamp(276px,calc((100svh - 168px)*2/3),420px) minmax(0,1fr);gap:56px;align-items:start}
+/* The card is sized to fit the window, so it is never cut while the page scrolls beside it. See CardUi.settle */
+.stage{position:sticky;top:24px}
 canvas{display:block;width:100%;height:auto}
 /* The shape of a card, until it is drawn */
 #card,#front{background:#0E1124;border-radius:6.1%/4.07%}
@@ -73,7 +74,7 @@ h2{font-size:24px;line-height:1.2;margin:0 0 8px}
 .tree span{display:block;color:var(--dim);font-size:14px;overflow-wrap:anywhere}
 .relation+.relation{margin-top:4px;min-height:0}
 @media(max-width:480px){.stack{grid-template-columns:minmax(0,1fr);gap:0}.stack dd{margin-bottom:10px}}
-.flip{margin-top:16px}
+.flip{margin-top:16px;gap:8px}.flip button{flex:1 1 auto;padding:10px 8px;font-size:14px;white-space:nowrap}.stage .fine{margin-top:10px}.stage .fine:empty{display:none}
 .big{width:fit-content;max-width:100vw;max-height:100vh;padding:0;border:0;background:none;overflow:visible}
 .big canvas{width:auto;height:auto;max-width:98vw;max-height:98vh}
 .big button{position:fixed;top:16px;right:16px;background:var(--panel)}

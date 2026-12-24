@@ -122,5 +122,6 @@
   const parent = /^[0-9a-f]{6,64}$/.test(from) && CardBox.known().find((r) => r.print.startsWith(from));
   const start = parent || minted(GENESIS.find((c) => c.id === asked.get('card')) || GENESIS[0]);
   if (start) open(start, !!parent); else blank();
+  CardUi.settle();
   CardUi.animate(paint);
 })();

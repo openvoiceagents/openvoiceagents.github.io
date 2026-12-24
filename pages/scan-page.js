@@ -114,10 +114,13 @@
   };
   if (globalThis.CARD_READER) $('offline').textContent = 'This file is your own reader. It needs no website.';
   else if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js', { scope: 'scan' }).then((reg) => {
+    // Saving the page for offline use is a big download, so it waits until the page itself is ready.
+    const save = () => navigator.serviceWorker.register('sw.js', { scope: 'scan' }).then((reg) => {
       const w = reg.installing || reg.waiting || reg.active, ok = () => { if (w.state === 'activated') $('offline').textContent = 'Saved on this device. Scanning now works here with no internet.'; };
       w.addEventListener('statechange', ok); ok();
     }).catch(() => { $('offline').textContent = 'This page could not be saved for use without internet.'; });
+    if (document.readyState === 'complete') save(); else addEventListener('load', save, { once: true });
   }
+  CardUi.settle();
   CardBack.ask('warm').catch(() => {});
 })();

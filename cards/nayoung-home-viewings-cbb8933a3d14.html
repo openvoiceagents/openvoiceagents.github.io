@@ -34,10 +34,8 @@
   <section class="stage" aria-label="The card">
     <canvas id="card" width="720" height="1080" role="img"></canvas>
     <canvas id="back" width="720" height="1080" role="img" hidden></canvas>
-    <div class="actions flip"><button id="flip" type="button">Show the back</button><button id="scan" type="button" hidden>Full screen</button><button id="save" type="button" hidden>Save the back</button></div>
+    <div class="actions flip"><button id="flip" type="button">Show the back</button><button id="scan" type="button" hidden>Full screen</button><button id="save" type="button" title="Save the back as a picture" hidden>Save</button></div>
     <p id="backnote" class="fine" role="status"></p>
-    <p id="proof" class="relation"></p>
-    <p id="tested" class="relation" hidden></p>
   </section>
   <section>
     <h1 id="name">Nayoung, Home Viewings</h1>
@@ -402,6 +400,8 @@ current_datetime = {{current_datetime}}
     <section class="part" aria-labelledby="proof-title">
       <h2 id="proof-title">Proof</h2>
       <p class="lead">Your browser checked the signature just now. The time comes from Bitcoin.</p>
+      <p id="proof" class="relation"></p>
+      <p id="tested" class="relation" hidden></p>
       <dl id="facts" class="stack"></dl>
       <div class="actions"><button id="time" type="button">Check Bitcoin time</button><button id="record" type="button">Download card file</button></div>
       <p id="when" class="fine" role="status"></p>

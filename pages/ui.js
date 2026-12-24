@@ -42,11 +42,19 @@
   }
   function stopMoving() { if (seen) seen.disconnect(); moving.clear(); }
 
+  // The card stays beside the text while the page scrolls. In a window too short for it, it first moves up with the page until
+  // its end shows, so nothing in it is out of reach.
+  function settle() {
+    const stage = document.querySelector('.stage');
+    const fit = () => { stage.style.top = `${Math.min(24, innerHeight - stage.offsetHeight - 16)}px`; };
+    new ResizeObserver(fit).observe(stage); addEventListener('resize', fit);
+  }
+
   function save(name, blob) {
     const a = el('a');
     a.href = URL.createObjectURL(blob); a.download = name; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
 
-  globalThis.CardUi = { calm, el, view, animate, small, move, stopMoving, save };
+  globalThis.CardUi = { calm, el, view, animate, settle, small, move, stopMoving, save };
 })();
