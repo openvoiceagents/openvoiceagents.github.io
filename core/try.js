@@ -10,14 +10,23 @@
 
   // Vapi fills in the time itself, so the agent knows it on every call.
   const clock = (zone) => `{{"now" | date: "%A %d %B %Y, %H:%M", "${zone}"}}`;
-  function vapi(card, values, zone) {
-    const prompt = fill(card.prompt, { ...values, current_datetime: clock(zone) });
+  // Vapi would say nothing where a detail is missing, so the agent is told to make one up. An earlier call is never made up.
+  const GAP = '(not filled in yet: make up a believable one and stick to it, but never use a real company\'s name)';
+  // Vapi's own voices pick up the language of the call by themselves. A card with a woman's voice gets one here too. The first line is Google's
+  // voices, the rest are in genesis/voices.md.
+  const WOMEN = new Set(`Achernar Aoede Autonoe Callirrhoe Despina Erinome Gacrux Kore Laomedeia Leda Pulcherrima Sulafat Vindemiatrix Zephyr
+    Aiko Alicia Citra Cora Daria Dina Elara Esha Fatima Gabriela Gwen Haruka Hua Inaya Jade Larissa Leni Lise Lucia Maisie Mei Natalia Nuria
+    Pippa Risa Shuwen Sibylle Soyeon Swati Talia Yuna`.split(/\s+/));
+  const speaker = (card) => (card.voice.split(/[\s-]+/).some((x) => WOMEN.has(x)) ? 'Clara' : 'Elliot');
+  // Without a language code, Deepgram listens for ten common languages at once.
+  function vapi(card, values, zone, code = 'multi') {
+    const prompt = fill(card.prompt, { prev_call_context: 'None. This is the first call.', ...values, current_datetime: clock(zone) }).replace(/\{\{\w+\}\}/g, () => GAP);
     return {
       name: card.name.slice(0, 40),
       firstMessageMode: 'assistant-speaks-first-with-model-generated-message',
       model: { provider: 'anthropic', model: VAPI_LLM, messages: [{ role: 'system', content: prompt }] },
-      voice: { provider: 'vapi', voiceId: 'Elliot' },
-      transcriber: { provider: 'deepgram', model: 'nova-3', language: 'en' },
+      voice: { provider: 'vapi', voiceId: speaker(card), version: '2' },
+      transcriber: { provider: 'deepgram', model: 'nova-3', language: code },
     };
   }
   // Dograh wants a call split up: rules for the whole call, the opening, the conversation and the goodbye. These notes go
@@ -77,6 +86,6 @@
   }
   const sameLlm = (card) => card.brain === VAPI_LLM;
 
-  globalThis.CardTry = { blanks, fill, chat, vapi, dograh, sameLlm, VAPI_LLM };
+  globalThis.CardTry = { blanks, fill, chat, vapi, speaker, dograh, sameLlm, VAPI_LLM };
   if (typeof module !== 'undefined') module.exports = globalThis.CardTry;
 })();

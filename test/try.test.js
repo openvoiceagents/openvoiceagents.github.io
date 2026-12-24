@@ -1,5 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs'), path = require('node:path');
 const T = require('../core/try.js'), G = require('../data/genesis.js'), E = require('../data/examples.js');
 const english = G.filter((g) => g.code === 'en');
 
@@ -25,6 +26,17 @@ test('a Vapi agent carries the whole prompt, a live clock and nothing secret', (
   assert.ok(body.name.length <= 40);
   assert.deepEqual(Object.keys(body).sort(), ['firstMessageMode', 'model', 'name', 'transcriber', 'voice']);
   assert.deepEqual(english.filter(T.sameLlm).length, english.filter((x) => x.brain === body.model.model).length);
+});
+test('every Genesis card makes a Vapi agent in its own language, with no blank left and a voice like its own', () => {
+  for (const g of G) {
+    const a = T.vapi(g, {}, 'UTC', g.code), said = a.model.messages[0].content;
+    assert.doesNotMatch(said, /\{\{\w+\}\}/, g.id); assert.equal(a.transcriber.language, g.code);
+    assert.deepEqual(a.voice, { provider: 'vapi', voiceId: T.speaker(g), version: '2' });
+  }
+  assert.equal(T.vapi(G[0], {}, 'UTC').transcriber.language, 'multi');
+  const listed = [...fs.readFileSync(path.join(__dirname, '../genesis/voices.md'), 'utf8').matchAll(/^\| `(.+?)` .*\| (woman|man) \|/gm)];
+  assert.ok(listed.length > 50);
+  for (const [, voice, who] of listed) assert.equal(T.speaker({ voice }), who === 'woman' ? 'Clara' : 'Elliot', voice);
 });
 const step = (a, id) => a.workflow_definition.nodes.find((n) => n.id === id).data;
 test('a Dograh agent has rules, an opening, a conversation and a goodbye, and nothing of the prompt is lost', () => {

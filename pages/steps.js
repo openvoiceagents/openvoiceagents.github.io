@@ -110,8 +110,6 @@
     $('on-vapi').onclick = () => pick('vapi'); $('on-dograh').onclick = () => pick('dograh');
     dograh(card, values, zone, ready, left);
 
-    // Vapi's own voice speaks English, so other languages use Dograh, where people choose the voice.
-    if (!genesis || genesis.code !== 'en') { $('on-vapi').hidden = true; pick('dograh'); return; }
     $('swap').textContent = `The agent keeps this card's whole prompt${T.sameLlm(card) ? ' and its LLM' : `, but runs on ${T.VAPI_LLM} instead of ${card.brain}`}. It speaks with one of Vapi's own voices, not ${card.voice}. You can change both in Vapi.`;
     $('vapi').onsubmit = async (e) => {
       e.preventDefault();
@@ -119,10 +117,10 @@
       if (!key) { $('talk-said').textContent = 'Paste your Vapi private key first.'; return; }
       ready(); go.disabled = true; $('talk-said').textContent = 'Making your agent...';
       try {
-        const id = await create(key, T.vapi(card, values, zone));
+        const id = await create(key, T.vapi(card, values, zone, genesis?.code));
         $('key').value = '';
         const open = Object.assign(el('a', 'Open it in Vapi', 'button main'), { href: `https://dashboard.vapi.ai/assistants/${id}`, target: '_blank', rel: 'noopener' });
-        $('talk-said').replaceChildren('Your agent is ready. Open it, press Talk and allow the microphone. ', open);
+        $('talk-said').replaceChildren(`Your agent is ready. Open it, press Talk and allow the microphone.${left() ? ' It makes up the details you left empty, so fill them in before any real call.' : ''} `, open);
       } catch (x) { $('talk-said').textContent = x.message; }
       go.disabled = false;
     };
