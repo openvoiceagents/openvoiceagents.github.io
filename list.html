@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https://*.pool.opentimestamps.org https://a.pool.eternitywall.com https://*.btc.calendar.opentimestamps.org https://*.calendar.eternitywall.com https://blockstream.info https://btcscan.org https://mempool.space; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.clarity.ms; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https://*.clarity.ms https://*.pool.opentimestamps.org https://a.pool.eternitywall.com https://*.btc.calendar.opentimestamps.org https://*.calendar.eternitywall.com https://blockstream.info https://btcscan.org https://mempool.space; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Minted cards | Voice Agent Cards</title>
 <meta name="description" content="Every minted voice agent card on this list, with a signature and a Bitcoin time proof anyone can check.">
@@ -33,8 +33,10 @@
   <p id="said" class="warn" role="alert" hidden></p>
   <p id="none" class="lead" hidden>No cards are minted yet.</p>
   <ul class="cards"></ul>
+  <footer class="foot"><p class="fine">Microsoft Clarity records how this page is used, such as clicks and scrolling, without cookies. <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">How Microsoft uses it</a>.</p></footer>
 </main>
 <script src="built/shared.js"></script>
 <script src="pages/list-page.js"></script>
+<script src="pages/clarity.js"></script>
 </body>
 </html>

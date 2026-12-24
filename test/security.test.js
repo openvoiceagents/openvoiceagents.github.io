@@ -22,11 +22,15 @@ test('the copied libraries are the ones that were checked', () => {
 };
   assert.deepEqual(Object.fromEntries(fs.readdirSync(at('vendor')).sort().map((f) => [f, crypto.createHash('sha256').update(fs.readFileSync(at(`vendor/${f}`))).digest('hex')])), want);
 });
-test('every page may load only its own code', () => {
+test('every page may load only its own code, and Clarity stays off the pages that make or read cards', () => {
   for (const f of [...fs.readdirSync(at('.')), ...fs.readdirSync(at('cards')).map((n) => `cards/${n}`)].filter((n) => n.endsWith('.html'))) {
     // A prompt is only text there, and may say anything.
     const page = fs.readFileSync(at(f), 'utf8').replace(/(<textarea[^>]*>)[^<]*/g, '$1'), [, rule] = /<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(page) || [];
-    assert.match(rule || '', /default-src 'none'; script-src 'self'( 'wasm-unsafe-eval')?;/, f);
+    // Clarity records visits, but never where a signing key is made or a card is read. Card pages hide what people type.
+    const counted = !['make.html', 'scan.html'].includes(f);
+    if (f.startsWith('card')) for (const box of ['<div id="blanks"', '<form id="vapi" autocomplete="off"', '<textarea id="prompt"']) assert.ok(page.includes(`${box} data-clarity-mask="true"`), `${f}: ${box}`);
+    assert.match(rule || '', counted ? /default-src 'none'; script-src 'self' https:\/\/\*\.clarity\.ms;/ : /default-src 'none'; script-src 'self'( 'wasm-unsafe-eval')?;/, f);
+    assert.equal(page.includes('<script src="pages/clarity.js"></script>'), counted, f);
     assert.doesNotMatch(page, /<script(?! src="[\w/-]+\.js"><\/script>)|\son\w+=|javascript:/i, f);
   }
 });

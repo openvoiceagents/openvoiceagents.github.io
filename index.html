@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.clarity.ms; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https://*.clarity.ms; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Voice Agent Cards | Share a full voice AI agent on one card</title>
 <meta name="description" content="Share a full voice AI agent stack on one card: prompt, LLM and voice. Mint yours under your own name, recorded on the Bitcoin blockchain. Free and open source.">
@@ -77,9 +77,11 @@
   <footer class="foot">
     <p>Free and open source. If you like it, <a href="https://github.com/openvoiceagents/openvoiceagents.github.io" target="_blank" rel="noopener">give it a star</a>.</p>
     <p><a href="https://github.com/openvoiceagents/openvoiceagents.github.io" target="_blank" rel="noopener">Code on GitHub</a><a href="https://github.com/amitbhakt" target="_blank" rel="noopener">Made by amitB</a></p>
+    <p class="fine">Microsoft Clarity records how this page is used, such as clicks and scrolling, without cookies. <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">How Microsoft uses it</a>.</p>
   </footer>
 </main>
 <script src="built/shared.js"></script>
 <script src="pages/home-page.js"></script>
+<script src="pages/clarity.js"></script>
 </body>
 </html>

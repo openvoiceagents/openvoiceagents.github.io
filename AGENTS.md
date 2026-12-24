@@ -64,7 +64,7 @@ There is nothing to install. `package.json` lists no dependencies. It is plain H
 - **Treat every record as a stranger's file.** Check it before you trust or show it, and put its text on a page with `textContent`, never `innerHTML`.
 - **Stay calm on screen.** Movement is slow, the back of a card never moves, and pages respect `prefers-reduced-motion`.
 - **Write plainly.** Say "First minted by", never "Created by". Say "voice agent" or "AI agent".
-- **No tokens, trading, accounts, tracking or servers.**
+- **No tokens, trading, accounts or servers.** The only tracking is `pages/clarity.js`. Never add it to the Make or Scan page, and put `data-clarity-mask="true"` on any box people type in.
 
 ## Where things are
 

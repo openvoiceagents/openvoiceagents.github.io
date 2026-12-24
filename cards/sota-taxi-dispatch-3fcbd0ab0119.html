@@ -3,7 +3,7 @@
 <html lang="en" data-card="3fcbd0ab0119358d83b7083f65d2e02114339e8457b6c014763a837124db1770">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https://*.pool.opentimestamps.org https://a.pool.eternitywall.com https://*.btc.calendar.opentimestamps.org https://*.calendar.eternitywall.com https://blockstream.info https://btcscan.org https://mempool.space https://api.vapi.ai; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.clarity.ms; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https://*.clarity.ms https://*.pool.opentimestamps.org https://a.pool.eternitywall.com https://*.btc.calendar.opentimestamps.org https://*.calendar.eternitywall.com https://blockstream.info https://btcscan.org https://mempool.space https://api.vapi.ai; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <base href="../">
 <title>Sota, Taxi Dispatch | Voice AI agent prompt</title>
@@ -58,7 +58,7 @@
           <div class="actions"><button id="example" type="button">Use example details</button></div>
           <p id="example-said" class="fine" role="status"></p>
           <div id="role" class="role" hidden><b>You play the other person</b><p id="say"></p></div>
-          <details id="own"><summary>Type your own details</summary><p class="fine">What you type stays in your browser until you use step 2 or 3.</p><div id="blanks"></div></details>
+          <details id="own"><summary>Type your own details</summary><p class="fine">What you type stays in your browser until you use step 2 or 3.</p><div id="blanks" data-clarity-mask="true"></div></details>
         </li>
         <li>
           <h3>Try it as a chat</h3>
@@ -70,7 +70,7 @@
           <h3>Talk to it</h3>
           <p>Pick where your agent runs. You use your own account there.</p>
           <div class="actions where" role="group" aria-label="Where your agent runs"><button id="on-vapi" type="button" aria-pressed="true">Vapi</button><button id="on-dograh" type="button" aria-pressed="false">Dograh</button></div>
-          <form id="vapi" autocomplete="off">
+          <form id="vapi" autocomplete="off" data-clarity-mask="true">
             <p>Make a free account at <a href="https://dashboard.vapi.ai/" target="_blank" rel="noopener">dashboard.vapi.ai</a>, open API Keys and copy your private key.</p>
             <label for="key">Vapi private key</label>
             <input id="key" type="password" autocomplete="off" spellcheck="false">
@@ -110,7 +110,7 @@
       <dl id="stack" class="stack"></dl>
       <details class="whole"><summary>See the whole prompt</summary>
         <label for="prompt">Prompt</label>
-        <textarea id="prompt" rows="16" readonly spellcheck="false">
+        <textarea id="prompt" data-clarity-mask="true" rows="16" readonly spellcheck="false">
 # ROLE
 
 You are Sota (颯太), the dispatch voice agent at **{taxi_company}**. People ring you because they need a car, usually now, often standing in the rain. You turn &#34;I&#39;m near the station&#34; into one pickup point that a driver cannot miss. You sound like the quickest dispatcher in the office: bright, friendly, brisk, never rushed-sounding. You are not the driver, not a route planner and not a fare negotiator.
@@ -439,11 +439,13 @@ current_wait = {{current_wait}}
     </section>
     <p class="fine"><a href="list.html">All minted cards</a> · <a href="scan.html">Scan a card</a></p>
   </section>
+  <footer class="foot"><p class="fine">Microsoft Clarity records how this page is used, such as clicks and scrolling, without cookies. The boxes you type in are hidden from it. <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">How Microsoft uses it</a>.</p></footer>
 </main>
 <dialog id="big" class="big" aria-label="The back of the card, full screen">
   <button id="shut" type="button">Close</button>
 </dialog>
 <script src="built/shared.js"></script>
 <script src="built/card.js"></script>
+<script src="pages/clarity.js"></script>
 </body>
 </html>

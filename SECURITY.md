@@ -9,7 +9,8 @@ The most serious problems are a faked signature, fingerprint or Bitcoin time, a 
 ## What protects you
 
 - **Every card is treated as a stranger's file.** Its shape and size are checked first, then its signature and family.
-- **Pages run only their own code** and can contact only the time stamp servers and Bitcoin explorers. The offline reader can contact nothing.
+- **The Make and Scan pages run only their own code** and can contact only the time stamp servers and Bitcoin explorers. The offline reader can contact nothing.
+- **The other pages also load Microsoft Clarity,** which records visits, clicks and scrolling without cookies. The boxes for your Vapi key, your details and the prompt are hidden from its recordings. It runs only on openvoiceagents.github.io, never on a copy. Its script still shares a page with those boxes, and an address with any signing key saved in this browser, so you are trusting Microsoft with them. To avoid that, use your own copy.
 - **Your signing key stays in your browser or your home folder.** It is never sent anywhere.
 - **Prompts with hidden characters are refused,** so nobody can hide orders in one.
 

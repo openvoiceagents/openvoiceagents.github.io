@@ -30,7 +30,7 @@ You need Node 20 or newer. There is nothing to install.
     npm run lint           # look for mistakes in the code (downloads the linter)
 
 - Open an issue before a large change, so nobody's work is wasted.
-- Keep it free of dependencies, accounts, tracking, tokens and servers.
+- Keep it free of dependencies, accounts, tokens and servers, and add no tracking beyond `pages/clarity.js`.
 - Design version 1, QR version 1 and the shared wording are locked. Cards already made must always look the same and open.
 - If you change a file listed in `sw.js`, update `VERSION` there. The test prints the new value.
 - Lint and tests run by themselves on every pull request. A maintainer merges it once both pass.

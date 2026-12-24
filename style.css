@@ -87,7 +87,7 @@ nav.top a{color:var(--dim);text-decoration:none;padding:6px 0}
 nav.top a:hover,nav.top a[aria-current]{color:var(--ink)}
 nav.top .brand{color:var(--ink);font-weight:600;margin-right:auto}
 nav.top .star{color:var(--gold);border:1px solid var(--line);border-radius:8px;padding:5px 12px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;margin-top:88px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim)}
+.foot{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;margin-top:88px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim)}
 .foot p{margin:0}.foot a{color:var(--ink)}.foot p+p a+a{margin-left:24px}
 .button.main{background:var(--gold);border-color:var(--gold);color:#2A1B02;font-weight:600}
 .home{display:block}
