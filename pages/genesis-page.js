@@ -16,7 +16,7 @@
     CardUi.stopMoving();
     const items = views.map((view, i) => {
       const { c, minted } = view, li = CardUi.el('li'), a = CardUi.el('a'), canvas = CardUi.small(view, `${c.name}, ${view.tag}`);
-      a.href = minted ? `card.html?id=${minted.print.slice(0, 12)}` : `make.html?card=${c.id}`;
+      a.href = minted ? `cards/${VoiceAgentCards.page(minted)}.html` : `make.html?card=${c.id}`;
       const opening = CardUi.el('p', c.ask);
       opening.lang = c.code; opening.dir = 'auto';
       a.append(canvas, CardUi.el('p', c.goal.replace(/^You (.)/, (_, x) => x.toUpperCase())), opening); li.append(a);

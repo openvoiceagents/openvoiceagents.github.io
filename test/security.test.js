@@ -8,7 +8,7 @@ const seed = M.newSeed(), base = { ...G[1], prompt: `A new job. ${more('word')}`
 const within = async (ms, f) => { const t = performance.now(), out = await f(); assert.ok(performance.now() - t < ms, `took ${Math.round(performance.now() - t)} ms`); return out; };
 
 test('the files pages run are exactly what list.js builds, so no code can hide in them', () => {
-  for (const [f, text] of Object.entries(List.made())) assert.ok(fs.readFileSync(at(`data/${f}`), 'utf8') === text, `data/${f} was changed by hand. Run: node list.js build`);
+  for (const [f, text] of Object.entries(List.made())) assert.ok(fs.readFileSync(at(f), 'utf8') === text, `${f} was changed by hand. Run: node list.js build`);
 });
 test('the copied libraries are the ones that were checked', () => {
   // zxing-wasm 3.1.9 and qrcode-generator 1.5.2 match their published files. Look closely at any change here.
@@ -23,8 +23,9 @@ test('the copied libraries are the ones that were checked', () => {
   assert.deepEqual(Object.fromEntries(fs.readdirSync(at('vendor')).sort().map((f) => [f, crypto.createHash('sha256').update(fs.readFileSync(at(`vendor/${f}`))).digest('hex')])), want);
 });
 test('every page may load only its own code', () => {
-  for (const f of fs.readdirSync(at('.')).filter((n) => n.endsWith('.html'))) {
-    const page = fs.readFileSync(at(f), 'utf8'), [, rule] = /<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(page) || [];
+  for (const f of [...fs.readdirSync(at('.')), ...fs.readdirSync(at('cards')).map((n) => `cards/${n}`)].filter((n) => n.endsWith('.html'))) {
+    // A prompt is only text there, and may say anything.
+    const page = fs.readFileSync(at(f), 'utf8').replace(/(<textarea[^>]*>)[^<]*/g, '$1'), [, rule] = /<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(page) || [];
     assert.match(rule || '', /default-src 'none'; script-src 'self'( 'wasm-unsafe-eval')?;/, f);
     assert.doesNotMatch(page, /<script(?! src="[\w/-]+\.js"><\/script>)|\son\w+=|javascript:/i, f);
   }

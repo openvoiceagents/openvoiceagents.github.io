@@ -27,7 +27,7 @@ Options for draft and mint:
 `;
 // Your own key, kept in your home folder. The founder key is a different file and is never used here.
 const KEY = path.join(os.homedir(), 'voice-agent-card-key.json');
-const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', wasm: 'application/wasm', md: 'text/plain', txt: 'text/plain' };
+const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', wasm: 'application/wasm', md: 'text/plain', txt: 'text/plain' };
 // Cards and files come from strangers. Never let one move the cursor, clear the screen or hide text in the terminal.
 const print = (t) => console.log(L.plain(t));
 const genesisId = (r) => (G.find((g) => g.print === r.print) || {}).id || '';

@@ -34,13 +34,14 @@ The first time, you also get a key file. **Keep it private and safe.** It proves
 
 No one owns the list. Copy this project, keep your own cards in it, and put it online with any static host. On GitHub, fork it and turn on Pages.
 
-**Give it a web address of its own.** Projects that share one address, such as `yourname.github.io`, also share saved signing keys. [SECURITY.md](SECURITY.md) has the full list. Change `openvoiceagents.github.io` to your address in the HTML files, `robots.txt` and `sitemap.xml` too, so search engines and shared links lead to your copy.
+**Give it a web address of its own.** Projects that share one address, such as `yourname.github.io`, also share saved signing keys. [SECURITY.md](SECURITY.md) has the full list. Change `openvoiceagents.github.io` to your address in the HTML files and `robots.txt` too, then run `node list.js build`, so search engines and shared links lead to your copy. **Remove the `google-site-verification` line from `index.html`:** it proves to Google that the site is ours.
 
     node list.js add my.card.json          # check a card and add it to your list
     node list.js join ../someone-elses     # bring in cards from another copy
     node list.js upgrade                   # a few hours later, collect the Bitcoin proofs
     node list.js check                     # check every card again from scratch
-    node list.js build                     # rebuild the small files the pages load
+    node list.js build                     # rebuild the small files the pages load, and a page for every card
+    node pictures.js                       # draw preview pictures for new cards, then build again
     node list.js tested 28d805 LiveKit     # note that a card was tested on a framework
 
 Every copy runs the same checks: signature, limits, family, duplicates, close copies and secrets. You don't have to trust the copy you got a card from.
@@ -72,7 +73,9 @@ Only a 32-byte hash leaves your browser when you mint. Never put API keys, clien
 | `data/` | Small lists the pages load |
 | `minted/` | The signed record of every card on this list |
 | `genesis/` | The Genesis prompts, easy to read, and their voice IDs |
+| `cards/`, `share/` | A page for every card on this list, and the pictures shown when a page is shared |
 | `cli.js`, `list.js` | The command-line tool and the list tools |
+| `site.js`, `pictures.js` | What makes the card pages and their pictures |
 | `scan-worker.js`, `sw.js` | Scanning without freezing the page, and with no internet |
 | `vendor/` | Three libraries, copied in: signatures, making QR codes and reading them |
 

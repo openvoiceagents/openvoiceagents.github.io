@@ -13,7 +13,7 @@ Evolving a card is still the best way to help. The Genesis prompts have not been
 3. Mint it on the site with **Evolve this card**, or with `node cli.js mint`. A new brain or voice makes a sibling. At least 20 changed words in the prompt make a child.
 4. Open a pull request that adds only your card file, in a folder named `new-cards/`. Say what you improved and how you tried it.
 
-A maintainer checks the file and adds it with `node list.js add`. **Please don't change `minted/`, `data/` or `vendor/`.** Pages run the files in `data/`, so changes to them are never accepted from outside.
+A maintainer checks the file and adds it with `node list.js add`. **Please don't change `minted/`, `cards/`, `data/` or `vendor/`.** Pages run the files in `data/`, so changes to them are never accepted from outside.
 
 **Keep your signing key private.** It never belongs in a pull request, an issue or a chat. Nobody can replace it.
 

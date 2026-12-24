@@ -85,7 +85,8 @@
     withPrompts: () => Promise.all(CardBox.known().map(CardBox.full)),
     async listed(r) { const m = MINTED.find((x) => x.print === r.print); return !!m && (m === r || m.seal === await L.sha(r.sig || '')); },
     find: (print) => CardBox.known().find((r) => r.print === print) || null,
-    pageOf: (r) => `card.html?id=${r.print.slice(0, 12)}`,
+    // Every card on the list has a page of its own. Any other card opens in the shared one.
+    pageOf: (r) => (CardBox.source(r) === 'list' ? `cards/${L.page(r)}.html` : `card.html?id=${r.print.slice(0, 12)}`),
     // A card is only as good as its ancestors, so check every one back to the start of the family.
     // Returns what is wrong. Throws if a record could not be loaded: that card is not checked, which is not the same as not valid.
     async verify(r) {

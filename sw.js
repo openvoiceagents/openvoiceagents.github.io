@@ -1,6 +1,6 @@
 // Keeps the scan page on the device, so it opens and reads cards with no internet.
 // When a listed file changes, change VERSION too: test/offline.test.js gives the new value.
-const VERSION = '58cd10c0d9dd';
+const VERSION = '48d7f4781716';
 const FILES = [
   'scan.html', 'icon.svg', 'style.css', 'core/card.js', 'vendor/noble.js',
   'core/mint.js', 'data/genesis.js', 'core/rules.js', 'pages/box.js', 'pages/paint.js',

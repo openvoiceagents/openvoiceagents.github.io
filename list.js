@@ -3,11 +3,11 @@
 // node list.js join <folder>     bring in the cards from someone else's copy
 // node list.js check               check every card again, from scratch
 // node list.js upgrade             fetch Bitcoin proofs that are ready
-// node list.js build               rebuild the files the pages load
+// node list.js build               rebuild the files the pages load, and a page for every card
 // node list.js tested <fingerprint> <framework>   note that a card was tested, any time after minting
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
-const L = require('./core/card.js'), M = require('./core/mint.js'), R = require('./core/rules.js');
-const HOME = process.env.CARD_LIST || __dirname, DIR = path.join(HOME, 'minted'), DATA = path.join(HOME, 'data');
+const L = require('./core/card.js'), M = require('./core/mint.js'), R = require('./core/rules.js'), { site } = require('./site.js');
+const HOME = process.env.CARD_LIST || __dirname, DIR = path.join(HOME, 'minted');
 // Cards and files come from strangers. Never let one move the cursor or clear the screen.
 const print = (t) => console.log(L.plain(t));
 // A broken file is never quoted back: the error would repeat its text.
@@ -24,7 +24,7 @@ const notes = () => (fs.existsSync(NOTES) ? JSON.parse(fs.readFileSync(NOTES, 'u
 // Pages load data/minted.js: every card without its prompt, signature and stamps, so it stays small. The rest is in minted/, one file per card.
 // data/minted-signatures.js lets the scan page check signatures with no internet.
 const js = (v) => JSON.stringify(v).replace(/</g, '\\u003c'), note = '// Built by list.js from minted/*.json. Do not edit.\n';
-// Returns the two files as text. A test compares them with what is saved, so nobody can slip code into them.
+// Returns every built file as text. A test compares them with what is saved, so nobody can slip code into them.
 function made() {
   const keys = [], sigs = {};
   const light = files().map((file) => {
@@ -34,13 +34,13 @@ function made() {
     return { ...r, card, file, seal: crypto.createHash('sha256').update(sig).digest('hex') };
   });
   return {
-    'minted.js': `${note}globalThis.MINTED = ${js(light)};\nglobalThis.TESTED = ${js(notes())};\nif (typeof module !== 'undefined') module.exports = globalThis.MINTED;\n`,
-    'minted-signatures.js': `${note}globalThis.MINTED_SIGNATURES = ${js({ keys, sigs })};\nif (typeof module !== 'undefined') module.exports = globalThis.MINTED_SIGNATURES;\n`,
+    'data/minted.js': `${note}globalThis.MINTED = ${js(light)};\nglobalThis.TESTED = ${js(notes())};\nif (typeof module !== 'undefined') module.exports = globalThis.MINTED;\n`,
+    'data/minted-signatures.js': `${note}globalThis.MINTED_SIGNATURES = ${js({ keys, sigs })};\nif (typeof module !== 'undefined') module.exports = globalThis.MINTED_SIGNATURES;\n`,
+    ...site(load(), HOME),
   };
 }
 function build() {
-  fs.mkdirSync(DATA, { recursive: true });
-  for (const [f, text] of Object.entries(made())) fs.writeFileSync(path.join(DATA, f), text);
+  for (const [f, text] of Object.entries(made())) { fs.mkdirSync(path.dirname(path.join(HOME, f)), { recursive: true }); fs.writeFileSync(path.join(HOME, f), text); }
 }
 // Cards minted together share a stamp, so ask each server and block explorer only once per run.
 const once = (f) => { const m = new Map(); return (k) => { if (!m.has(k)) m.set(k, f(k)); return m.get(k); }; };

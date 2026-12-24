@@ -68,7 +68,7 @@
     const x = canvas.getContext('2d'); x.scale(3, 3);
     paintBack(x, view, r.print, rows, null);
     const codes = await ask('pack', { card: r.card, print: r.print, kind: r.kind, generation: r.generation, root: r.root }, parentDna);
-    paintBack(x, view, r.print, rows, drawCodes(codes || [new URL(CardBox.pageOf(r), location.href).href]));
+    paintBack(x, view, r.print, rows, drawCodes(codes || [new URL(CardBox.pageOf(r), document.baseURI).href]));
     return codes ? codes.length : 0;
   }
   globalThis.CardBack = { drawCodes, paintBack, ask, fill };

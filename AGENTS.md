@@ -49,11 +49,12 @@ There is no build step and nothing to install. `package.json` lists no dependenc
     node --test                    # run every test, before and after a change
     npm run lint                   # look for mistakes in the code (downloads the linter)
     node list.js check             # check every minted card again. Uses the internet
-    node list.js build             # rebuild data/minted.js and data/minted-signatures.js
+    node list.js build             # rebuild data/minted.js, data/minted-signatures.js, cards/ and sitemap.xml
+    node pictures.js               # draw the preview picture of any card without one (Node 22 and Chrome), then build again
     node cli.js open               # open the site on this computer
 
 - **Keep it free of dependencies.** Libraries are copied into `vendor/`.
-- **Do not edit built files by hand:** `list.js` builds `data/minted.js` and `data/minted-signatures.js` from `minted/`.
+- **Do not edit built files by hand:** `list.js` builds `data/minted.js`, `data/minted-signatures.js`, `cards/` and `sitemap.xml` from `minted/` and `card.html`. After a change to `card.html`, build again.
 - **If you change a file listed in `sw.js`, update `VERSION` there.** The offline test prints the new value. Without it, phones keep the old copy.
 - **Everything in `core/` runs in both the browser and Node.** It never touches the page. Keep it that way.
 - **Prefer small functions and plain data.** Add a class only when something really has its own changing state.
@@ -79,5 +80,7 @@ There is no build step and nothing to install. `package.json` lists no dependenc
 | `pages/reader.js`, `scan-worker.js`, `sw.js` | The one-file reader, the scanning worker and offline use |
 | `data/` | Lists the pages load. `genesis.js` never changes, and `list.js` builds the rest |
 | `minted/` | One signed record per card: the source of truth |
+| `cards/`, `share/` | A page for every listed card, and the pictures shown when a page is shared |
 | `cli.js`, `list.js` | The command-line tool and the list tools |
+| `site.js`, `pictures.js` | What makes the card pages and their pictures |
 | `test/` | Tests, one file per part |

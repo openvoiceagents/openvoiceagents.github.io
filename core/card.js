@@ -151,7 +151,10 @@
     }
   }
 
-  const api = { MIN_WORDS, LIMITS, DESIGN, label, plain, kept, overLimit, COLORS, tidy, words, sha, dnaPrint, cardPrint, changedWords, relation, findSecrets, look, drawCore };
+  // The name of a card's own page: its name in plain letters, then the start of its fingerprint, which keeps it unique.
+  const page = (r) => [r.card.name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''), r.print.slice(0, 12)].filter(Boolean).join('-');
+
+  const api = { page, MIN_WORDS, LIMITS, DESIGN, label, plain, kept, overLimit, COLORS, tidy, words, sha, dnaPrint, cardPrint, changedWords, relation, findSecrets, look, drawCore };
   root.VoiceAgentCards = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(globalThis);

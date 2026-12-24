@@ -4,7 +4,7 @@
   // No address is part of the format, so no card depends on one website. A copy that is online puts its own scan page
   // in front of the card, for normal phone cameras. Any other copy writes this name instead. Readers accept both.
   const NAME = 'VOICE-AGENT-CARD#';
-  const front = () => (root.location && root.location.protocol === 'https:' ? new URL('scan.html', root.location.href).href + '#' : NAME);
+  const front = () => (root.location && root.location.protocol === 'https:' ? new URL('scan.html', root.document ? root.document.baseURI : root.location.href).href + '#' : NAME);
   const ABC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ$*-./', VERSION = 1, HEAD = 13;
   // How much of a card the biggest QR code can carry after an address of this length.
   const most = (start) => Math.min(2770, Math.floor((23611 - 8 * start.length) / 8.25) - HEAD - 5);

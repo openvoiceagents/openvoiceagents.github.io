@@ -80,7 +80,7 @@
   }
 
   async function start() {
-    const id = (new URLSearchParams(location.search).get('id') || '').toLowerCase(), all = B.known();
+    const own = document.documentElement.dataset.card, id = own || (new URLSearchParams(location.search).get('id') || '').toLowerCase(), all = B.known();
     // The earliest card wins, so a later lookalike can never take over a shared link.
     const found = /^[0-9a-f]{6,64}$/.test(id) ? all.find((x) => x.print.startsWith(id)) : null;
     if (!found) return lost('That card is not on the list.');
@@ -88,13 +88,13 @@
     if (bad.length) return lost(`This card is not valid. ${bad.join(' ')}`);
     const r = await B.full(found);
     const view = await B.view(r), listed = MINTED.includes(found), key = await M.keyId(r.key);
-    document.title = `${r.card.name} | Voice Agent Cards`;
+    if (!own) document.title = `${r.card.name} | Voice Agent Cards`;
     $('name').textContent = r.card.name; $('line').textContent = r.card.line;
     $('card').setAttribute('aria-label', `${r.card.name}, first minted by ${r.minter}`);
     $('proof').append(el('b', 'Signature valid. '), B.WHERE[B.source(r)]);
     if (TESTED[r.print]) { $('tested').textContent = `Tested on ${TESTED[r.print].join(', ')}.`; $('tested').hidden = false; }
     $('evolve').href = `make.html?from=${r.print.slice(0, 12)}`;
-    $('link').onclick = () => copy(new URL(B.pageOf(r), location.href).href, 'Link copied.');
+    $('link').onclick = () => copy(new URL(B.pageOf(r), document.baseURI).href, 'Link copied.');
     $('link').hidden = !listed;
     use(r.card); family(r, all); back(r, view, key);
     facts($('facts'), [['First minted by', r.minter], ['Signing key', await M.keyPrint(r.key)], ['Fingerprint', r.print], ['Signature', 'ML-DSA-65, post-quantum']]);
