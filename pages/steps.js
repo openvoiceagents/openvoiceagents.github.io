@@ -8,6 +8,10 @@
     business_facts: 'Facts the agent may use: prices, hours, policies',
     calling_hours: 'When you may call people back', current_datetime: 'Date and time now (most frameworks fill this in)', prev_call_context: 'What happened on the last call, if any',
   };
+  // Where a chat opens with a prompt in it, then the longest link and the longest text it takes. ChatGPT refuses about 62,000 characters of link and
+  // cookies together. Claude cuts the text at about 14,000 without saying so, and a card's call details are at its end.
+  const CHATS = [['chatgpt', 'ChatGPT', 'https://chatgpt.com/?q=', 48000, Infinity], ['claude', 'Claude', 'https://claude.ai/new?q=', 48000, 13500]];
+  const PASTE = /Mac/.test(navigator.userAgent) ? '⌘ V' : 'Ctrl V';
   const now = () => new Date().toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
   async function copy(text) {
@@ -86,11 +90,18 @@
     show();
 
     $('copy').onclick = async () => { $('said').textContent = await copy($('prompt').value) ? `Copied.${left()}` : 'Your browser blocked copying. Select the text and copy it yourself.'; };
-    for (const [id, name, url] of [['chatgpt', 'ChatGPT', 'https://chatgpt.com/'], ['claude', 'Claude', 'https://claude.ai/new']]) {
+    // One click opens the chat with the prompt in its box. It is copied as well, for a prompt too long for a link.
+    for (const [id, name, url, link, most] of CHATS) {
       $(id).onclick = async () => {
         ready();
-        const ok = await copy(T.chat($('prompt').value)), open = Object.assign(el('a', `Open ${name}`, 'button'), { href: url, target: '_blank', rel: 'noopener' });
-        $('chat-said').replaceChildren(ok ? `Copied.${left()} Now open ${name}, paste and send. ` : 'Your browser blocked copying. Copy the prompt below yourself. ', open);
+        const gaps = left() ? ' It will make up the details you left empty.' : '';
+        const text = T.chat($('prompt').value), to = url + encodeURIComponent(text), fits = to.length <= link && text.length <= most;
+        // Copied first, because the new tab takes the focus and a browser only lets the page in front copy.
+        const ok = await copy(text), tab = window.open(fits ? to : url.split('?')[0], '_blank');
+        if (tab) tab.opener = null;
+        if (!tab) $('chat-said').textContent = `Your browser blocked the new tab. ${ok ? `The prompt is copied, so open ${name} yourself and paste it.` : 'Allow it and try again.'}`;
+        else if (fits) $('chat-said').textContent = `${name} is open in a new tab with the prompt in it. If it has not started, press send.${gaps}`;
+        else $('chat-said').textContent = ok ? `${name} is open in a new tab and the prompt is copied. Paste it there with ${PASTE} and send.${gaps}` : 'Your browser blocked copying. Copy the prompt below yourself.';
       };
     }
 
