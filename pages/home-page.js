@@ -11,9 +11,11 @@
   // The first card on this copy's list is the one people meet.
   async function hero() {
     const [first] = MINTED;
+    const x = $('front').getContext('2d');
+    if (first) paintCard(x, await B.view(first), 1);
     let r = null, why = 'Mint a card to see its back.';
     try { if (first && !(await B.verify(first)).length) r = await B.full(first); } catch (e) { why = e.message; }
-    const view = r ? await B.view(r) : await preview(GENESIS.find((g) => first && g.print === first.print) || GENESIS[0]), x = $('front').getContext('2d');
+    const view = r ? await B.view(r) : await preview(GENESIS.find((g) => first && g.print === first.print) || GENESIS[0]);
     paintCard(x, view, 1);
     $('turn').setAttribute('aria-label', `${view.c.name}. Flip the card`);
     let shown = true;

@@ -33,6 +33,8 @@
   async function show(f) {
     // A real card never has these. In a prompt, they could hide orders for an agent.
     if (VoiceAgentCards.plain(f.card.prompt) !== f.card.prompt) throw new Error('its prompt has hidden characters, so it is not a real card');
+    // The signatures are a big file and load last, so the page can be used before they are here.
+    if (document.readyState === 'loading') await new Promise((go) => document.addEventListener('DOMContentLoaded', go, { once: true }));
     const on = B.known().find((x) => x.print === f.print), r = on && (on.sig ? on : B.rebuild(on, f.card.prompt));
     let listed = false;
     try { listed = r && !(await B.verify(r)).length; } catch { /* a parent's record could not be loaded */ }

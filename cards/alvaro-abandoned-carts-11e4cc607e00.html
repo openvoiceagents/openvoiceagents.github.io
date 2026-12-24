@@ -24,12 +24,13 @@
 <meta name="twitter:image" content="https://openvoiceagents.github.io/share/cards/alvaro-abandoned-carts-11e4cc607e00.jpg">
 <meta name="twitter:image:alt" content="The voice agent card Álvaro, Abandoned Carts">
 <link rel="icon" href="icon.svg">
+<link rel="preload" href="minted/000089-11e4cc607e00.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav class="top" aria-label="Main"><a href="index.html" class="brand">Voice Agent Cards</a><a href="genesis.html">Genesis</a><a href="list.html">Minted</a><a href="scan.html">Scan</a><a href="make.html">Make a card</a><a href="https://github.com/openvoiceagents/openvoiceagents.github.io" target="_blank" rel="noopener" class="star"><span aria-hidden="true">★</span> Star on GitHub</a></nav>
 <p id="none" class="alone" role="status" hidden></p>
-<main id="page" hidden>
+<main id="page">
   <section class="stage" aria-label="The card">
     <canvas id="card" width="720" height="1080" role="img"></canvas>
     <canvas id="back" width="720" height="1080" role="img" hidden></canvas>
@@ -410,22 +411,7 @@ consent_source = {{consent_source}}
 <dialog id="big" class="big" aria-label="The back of the card, full screen">
   <button id="shut" type="button">Close</button>
 </dialog>
-<script src="core/card.js"></script>
-<script src="data/genesis.js"></script>
-<script src="vendor/noble.js"></script>
-<script src="core/mint.js"></script>
-<script src="data/minted.js"></script>
-<script src="core/rules.js"></script>
-<script src="pages/paint.js"></script>
-<script src="pages/ui.js"></script>
-<script src="pages/box.js"></script>
-<script src="data/examples.js"></script>
-<script src="core/try.js"></script>
-<script src="pages/dograh.js"></script>
-<script src="pages/steps.js"></script>
-<script src="vendor/qrcode.js"></script>
-<script src="core/qr.js"></script>
-<script src="pages/back.js"></script>
-<script src="pages/card-page.js"></script>
+<script src="built/shared.js"></script>
+<script src="built/card.js"></script>
 </body>
 </html>

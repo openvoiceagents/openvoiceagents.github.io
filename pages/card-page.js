@@ -2,7 +2,7 @@
   'use strict';
   const M = CardMint, B = CardBox, { el } = CardUi, $ = (id) => document.getElementById(id);
   const facts = (dl, rows) => dl.append(...rows.flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
-  const lost = (text) => { $('none').replaceChildren(text, ' ', Object.assign(el('a', 'See all minted cards'), { href: 'list.html' })); $('none').hidden = false; };
+  const lost = (text) => { $('page').hidden = true; $('none').replaceChildren(text, ' ', Object.assign(el('a', 'See all minted cards'), { href: 'list.html' })); $('none').hidden = false; };
 
   async function copy(text, done) {
     try { await navigator.clipboard.writeText(text); $('said').textContent = done; }
@@ -31,6 +31,8 @@
   function back(r, view, key) {
     const parent = r.parent && B.find(r.parent);
     let ready = false;
+    // Fetched now, so the back is there the moment it is asked for.
+    CardBack.codes(r, parent ? parent.dna : '').catch(() => {});
     $('back').setAttribute('aria-label', `The back of ${r.card.name}: its fingerprint and QR code`);
     $('flip').onclick = async () => {
       const front = $('back').hidden;
@@ -57,10 +59,13 @@
     // The earliest card wins, so a later lookalike can never take over a shared link.
     const found = /^[0-9a-f]{6,64}$/.test(id) ? all.find((x) => x.print.startsWith(id)) : null;
     if (!found) return lost('That card is not on the list.');
+    // The front is drawn at once. The rest waits for the signature check.
+    const view = await B.view(found), x = $('card').getContext('2d');
+    paintCard(x, view, 1);
     const bad = await B.verify(found);
     if (bad.length) return lost(`This card is not valid. ${bad.join(' ')}`);
     const r = await B.full(found);
-    const view = await B.view(r), listed = MINTED.includes(found), key = await M.keyId(r.key);
+    const listed = MINTED.includes(found), key = await M.keyId(r.key);
     if (!own) document.title = `${r.card.name} | Voice Agent Cards`;
     $('name').textContent = r.card.name; $('line').textContent = r.card.line;
     $('card').setAttribute('aria-label', `${r.card.name}, first minted by ${r.minter}`);
@@ -83,8 +88,6 @@
       $('time').disabled = false;
     };
     $('page').hidden = false;
-    const x = $('card').getContext('2d');
-    paintCard(x, view, 1);
     CardUi.animate((t) => paintCard(x, view, t));
   }
   start().catch((e) => lost(e.message));

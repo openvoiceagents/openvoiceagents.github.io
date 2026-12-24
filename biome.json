@@ -1,6 +1,6 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
-  "files": { "includes": ["**/*.js", "**/*.css", "**/*.json", "!vendor", "!data", "!minted", "!max-qr"] },
+  "files": { "includes": ["**/*.js", "**/*.css", "**/*.json", "!vendor", "!data", "!built", "!minted", "!max-qr"] },
   "formatter": { "enabled": false },
   "assist": { "enabled": false },
   "linter": {

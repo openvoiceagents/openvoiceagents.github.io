@@ -58,6 +58,21 @@
     }
     return new Promise((yes, no) => { jobs.set(++n, { yes, no }); worker.postMessage({ n, job, args }); });
   }
+  // The card, squeezed into codes. Every listed card was squeezed when the list was built, because a browser needs a second or two for it.
+  const asked = new Map();
+  async function made(r) {
+    const res = await fetch(`codes/${VoiceAgentCards.page(r)}.txt`);
+    if (!res.ok) throw new Error('no code');
+    return CardQr.cut(r.print, Uint8Array.from(atob((await res.text()).trim()), (c) => c.charCodeAt(0)));
+  }
+  function codes(r, parentDna = '') {
+    const here = () => ask('pack', { card: r.card, print: r.print, kind: r.kind, generation: r.generation, root: r.root }, parentDna);
+    if (!asked.has(r.print)) {
+      const job = CardBox.source(r) === 'list' ? made(r).catch(here) : here();
+      job.catch(() => asked.delete(r.print)); asked.set(r.print, job);
+    }
+    return asked.get(r.print);
+  }
   // Draws a minted card's back at three times the size, so its codes stay sharp. Returns how many codes it needed, or 0 if it only links.
   async function fill(canvas, r, view, key, parentDna = '') {
     // The proofs are not checked here, so say what they claim and no more. "Check Bitcoin time" does the real check.
@@ -67,9 +82,9 @@
     canvas.width = 2160; canvas.height = 3240;
     const x = canvas.getContext('2d'); x.scale(3, 3);
     paintBack(x, view, r.print, rows, null);
-    const codes = await ask('pack', { card: r.card, print: r.print, kind: r.kind, generation: r.generation, root: r.root }, parentDna);
-    paintBack(x, view, r.print, rows, drawCodes(codes || [new URL(CardBox.pageOf(r), document.baseURI).href]));
-    return codes ? codes.length : 0;
+    const all = await codes(r, parentDna);
+    paintBack(x, view, r.print, rows, drawCodes(all || [new URL(CardBox.pageOf(r), document.baseURI).href]));
+    return all ? all.length : 0;
   }
-  globalThis.CardBack = { drawCodes, paintBack, ask, fill };
+  globalThis.CardBack = { drawCodes, paintBack, ask, codes, fill };
 })();

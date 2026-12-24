@@ -16,6 +16,15 @@ function about(r) {
   return short(`${more} ${goal}`);
 }
 
+// One slow answer from the host holds up every script after it, so pages load two files instead of twenty. The sources stay separate and readable.
+const SHARED = ['core/card.js', 'data/genesis.js', 'vendor/noble.js', 'core/mint.js', 'data/minted.js', 'core/rules.js', 'pages/paint.js', 'pages/ui.js', 'pages/box.js', 'vendor/qrcode.js', 'core/qr.js', 'pages/back.js'];
+const CARD = ['data/examples.js', 'core/try.js', 'pages/dograh.js', 'pages/steps.js', 'pages/card-page.js'];
+// minted is the text of data/minted.js, which may belong to another list than the one beside this file.
+function bundles(minted) {
+  const join = (files) => `// Built by list.js from the files named below. Do not edit.\n${files.map((f) => `// ${f}\n${f === 'data/minted.js' ? minted : read(f)}`).join('\n;\n')}`;
+  return { 'built/shared.js': join(SHARED), 'built/card.js': join(CARD) };
+}
+
 function page(r, site, home) {
   const name = L.page(r), url = `${site}cards/${name}.html`, title = `${r.card.name} | Voice AI agent prompt`, text = about(r);
   const own = `share/cards/${name}.jpg`, picture = site + (fs.existsSync(path.join(home, own)) ? own : 'share/home.jpg'), alt = `The voice agent card ${r.card.name}`;
@@ -27,6 +36,9 @@ function page(r, site, home) {
   // The page sits one folder down, so every address in it starts from the folder above.
   html = swap(html, "base-uri 'none'", "base-uri 'self'");
   html = swap(html, /<title>[^]*?(?=<link rel="icon")/, `<base href="../">\n<title>${safe(title)}</title>\n<meta name="description" content="${safe(text)}">\n<link rel="canonical" href="${url}">\n${tags.map(([k, n, v]) => `<meta ${k}="${n}" content="${safe(v)}">\n`).join('')}`);
+  // Its text is already here, so show it before any script arrives. The signed record is fetched at the same time as the scripts.
+  html = swap(html, '<main id="page" hidden>', '<main id="page">');
+  html = swap(html, '<link rel="stylesheet"', `<link rel="preload" href="minted/${r.file}" as="fetch" crossorigin>\n<link rel="stylesheet"`);
   html = swap(html, '<h1 id="name"></h1>', `<h1 id="name">${safe(r.card.name)}</h1>`);
   html = swap(html, 'dir="auto"></p>', `dir="auto">${safe(r.card.line)}</p>`);
   // A line break right after the tag is dropped by browsers, so add one to keep the prompt exact.
@@ -41,4 +53,4 @@ function site(records, home) {
   out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((f) => `  <url><loc>${at}${f}</loc></url>\n`).join('')}</urlset>\n`;
   return out;
 }
-module.exports = { site };
+module.exports = { site, bundles };

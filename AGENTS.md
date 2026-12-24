@@ -44,17 +44,17 @@ A minted card needs no list. Its card file carries its whole family, so anyone c
 
 ## Work on the code
 
-There is no build step and nothing to install. `package.json` lists no dependencies. It is plain HTML, CSS and JavaScript. The tools need Node 20 or newer.
+There is nothing to install. `package.json` lists no dependencies. It is plain HTML, CSS and JavaScript. The tools need Node 20 or newer.
 
     node --test                    # run every test, before and after a change
     npm run lint                   # look for mistakes in the code (downloads the linter)
     node list.js check             # check every minted card again. Uses the internet
-    node list.js build             # rebuild data/minted.js, data/minted-signatures.js, cards/ and sitemap.xml
+    node list.js build             # rebuild data/minted.js, data/minted-signatures.js, built/, cards/, codes/ and sitemap.xml
     node pictures.js               # draw the preview picture of any card without one (Node 22 and Chrome), then build again
     node cli.js open               # open the site on this computer
 
 - **Keep it free of dependencies.** Libraries are copied into `vendor/`.
-- **Do not edit built files by hand:** `list.js` builds `data/minted.js`, `data/minted-signatures.js`, `cards/` and `sitemap.xml` from `minted/` and `card.html`. After a change to `card.html`, build again.
+- **Do not edit built files by hand:** `list.js` builds `data/minted.js`, `data/minted-signatures.js`, `built/`, `cards/`, `codes/` and `sitemap.xml`. The pages load `built/`, which joins the scripts named in `site.js`, so after a change to `card.html` or any of those scripts, build again.
 - **If you change a file listed in `sw.js`, update `VERSION` there.** The offline test prints the new value. Without it, phones keep the old copy.
 - **Everything in `core/` runs in both the browser and Node.** It never touches the page. Keep it that way.
 - **Prefer small functions and plain data.** Add a class only when something really has its own changing state.

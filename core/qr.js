@@ -75,11 +75,12 @@
   }
 
   // Family details travel along so the card can be redrawn, but only the public list can prove them.
-  function pack(r, parentDna) {
+  function squeeze(r, parentDna) {
     const data = [...FIELDS.map((f) => r.card[f] || ''), ...(r.kind === 'founder' ? [] : [r.kind, r.generation, r.root, parentDna || ''])];
     // The prompt goes in as plain text on its own, which squeezes better than inside JSON.
-    return cut(r.print, Squeeze.enc(base().clone(), JSON.stringify(data) + '\n' + r.card.prompt));
+    return Squeeze.enc(base().clone(), JSON.stringify(data) + '\n' + r.card.prompt);
   }
+  const pack = (r, parentDna) => cut(r.print, squeeze(r, parentDna));
   // Throws unless the card inside matches the fingerprint printed on every piece.
   async function unpack(id, bytes) {
     const L = globalThis.VoiceAgentCards, text = Squeeze.dec(base().clone(), bytes), at = text.indexOf('\n'), d = JSON.parse(text.slice(0, at));
@@ -92,6 +93,6 @@
     return { card, print, dna, kind, generation, root: root || dna, parentDna: kind === 'child' ? parentDna : null };
   }
 
-  globalThis.CardQr = { NAME, cut, collector, pack, unpack, warm: base };
+  globalThis.CardQr = { NAME, cut, collector, squeeze, pack, unpack, warm: base };
   if (typeof module !== 'undefined') module.exports = globalThis.CardQr;
 })(globalThis);

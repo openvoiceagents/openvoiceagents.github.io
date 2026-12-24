@@ -6,7 +6,7 @@
 // node list.js build               rebuild the files the pages load, and a page for every card
 // node list.js tested <fingerprint> <framework>   note that a card was tested, any time after minting
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
-const L = require('./core/card.js'), M = require('./core/mint.js'), R = require('./core/rules.js'), { site } = require('./site.js');
+const L = require('./core/card.js'), M = require('./core/mint.js'), R = require('./core/rules.js'), { site, bundles } = require('./site.js');
 const HOME = process.env.CARD_LIST || __dirname, DIR = path.join(HOME, 'minted');
 // Cards and files come from strangers. Never let one move the cursor or clear the screen.
 const print = (t) => console.log(L.plain(t));
@@ -33,13 +33,27 @@ function made() {
     sigs[r.print] = [keys.indexOf(key), sig];
     return { ...r, card, file, seal: crypto.createHash('sha256').update(sig).digest('hex') };
   });
+  const minted = `${note}globalThis.MINTED = ${js(light)};\nglobalThis.TESTED = ${js(notes())};\nif (typeof module !== 'undefined') module.exports = globalThis.MINTED;\n`;
   return {
-    'data/minted.js': `${note}globalThis.MINTED = ${js(light)};\nglobalThis.TESTED = ${js(notes())};\nif (typeof module !== 'undefined') module.exports = globalThis.MINTED;\n`,
+    'data/minted.js': minted, ...bundles(minted),
     'data/minted-signatures.js': `${note}globalThis.MINTED_SIGNATURES = ${js({ keys, sigs })};\nif (typeof module !== 'undefined') module.exports = globalThis.MINTED_SIGNATURES;\n`,
-    ...site(load(), HOME),
+    ...site(load().map((r, i) => ({ ...r, file: light[i].file })), HOME),
   };
 }
+// Each card squeezed for its QR code, so no browser has to do it. A card never changes, so only new cards need one. test/codes.test.js makes them all again.
+function code(r, list) {
+  require('./core/wording.js'); globalThis.Squeeze ||= require('./core/squeeze.js');
+  const parent = r.kind === 'child' || r.kind === 'sibling' ? list.find((x) => x.print === r.parent) : null;
+  return `${Buffer.from(require('./core/qr.js').squeeze(r, parent ? parent.dna : '')).toString('base64')}\n`;
+}
+const codeFile = (r) => `codes/${L.page(r)}.txt`;
+function buildCodes() {
+  const list = load();
+  fs.mkdirSync(path.join(HOME, 'codes'), { recursive: true });
+  for (const r of list) if (!fs.existsSync(path.join(HOME, codeFile(r)))) fs.writeFileSync(path.join(HOME, codeFile(r)), code(r, list));
+}
 function build() {
+  buildCodes();
   for (const [f, text] of Object.entries(made())) { fs.mkdirSync(path.dirname(path.join(HOME, f)), { recursive: true }); fs.writeFileSync(path.join(HOME, f), text); }
 }
 // Cards minted together share a stamp, so ask each server and block explorer only once per run.
@@ -113,5 +127,5 @@ async function main([cmd, file, framework]) {
     build(); print(`${r.card.name}: tested on ${all[r.print].join(', ')}`);
   } else throw new Error('Use: node list.js add <card file> | join <folder> | check | upgrade | build | tested <fingerprint> <framework>');
 }
-module.exports = { load, add, build, made, readFile };
+module.exports = { load, add, build, made, code, codeFile, readFile };
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error(L.plain(e.message)); process.exitCode = 1; });
