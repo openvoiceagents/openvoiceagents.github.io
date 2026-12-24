@@ -73,12 +73,13 @@ There is no build step and nothing to install. `package.json` lists no dependenc
 | `core/card.js` | Fingerprints, family rules, limits and the card's shape |
 | `core/mint.js` | Signatures (ML-DSA-65, post-quantum) and Bitcoin time stamps |
 | `core/rules.js` | What makes a card valid, and what can join a list |
+| `core/try.js`, `data/examples.js`, `pages/steps.js`, `pages/dograh.js` | The three steps for trying a card: made-up details, a chat, or an agent on Vapi or Dograh |
 | `core/qr.js`, `core/squeeze.js`, `core/wording.js` | The QR format |
 | `pages/ui.js`, `pages/box.js` | What the pages share: drawing helpers, and loading, checking and keeping cards |
 | `pages/paint.js`, `pages/back.js` | The front and back of a card |
 | `pages/*-page.js` | One file per page. `make.html` also uses `mint-page.js` |
 | `pages/reader.js`, `scan-worker.js`, `sw.js` | The one-file reader, the scanning worker and offline use |
-| `data/` | Lists the pages load. `genesis.js` never changes, and `list.js` builds the rest |
+| `data/` | Lists the pages load. `genesis.js` never changes, `examples.js` is written by hand, and `list.js` builds the rest |
 | `minted/` | One signed record per card: the source of truth |
 | `cards/`, `share/` | A page for every listed card, and the pictures shown when a page is shared |
 | `cli.js`, `list.js` | The command-line tool and the list tools |

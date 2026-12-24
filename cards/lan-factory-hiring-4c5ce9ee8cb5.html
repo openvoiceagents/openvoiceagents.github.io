@@ -3,7 +3,7 @@
 <html lang="en" data-card="4c5ce9ee8cb58c094fa830f1f6b66f821db80690310bca20d3cbc951e37e0999">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https://*.pool.opentimestamps.org https://a.pool.eternitywall.com https://*.btc.calendar.opentimestamps.org https://*.calendar.eternitywall.com https://blockstream.info https://btcscan.org https://mempool.space; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https://*.pool.opentimestamps.org https://a.pool.eternitywall.com https://*.btc.calendar.opentimestamps.org https://*.calendar.eternitywall.com https://blockstream.info https://btcscan.org https://mempool.space https://api.vapi.ai; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <base href="../">
 <title>Lan, Factory Hiring | Voice AI agent prompt</title>
@@ -50,12 +50,68 @@
     <p id="said" class="fine" role="status"></p>
 
     <section class="part" aria-labelledby="use-title">
-      <h2 id="use-title">Use it</h2>
+      <h2 id="use-title">Try it in three steps</h2>
+      <p class="lead">New to voice agents? Start here. No code needed.</p>
+      <ol class="path">
+        <li id="details">
+          <h3>Give it some details</h3>
+          <p>An agent needs to know the business it works for. Use a made-up one, or type your own.</p>
+          <div class="actions"><button id="example" type="button">Use example details</button></div>
+          <p id="example-said" class="fine" role="status"></p>
+          <div id="role" class="role" hidden><b>You play the other person</b><p id="say"></p></div>
+          <details id="own"><summary>Type your own details</summary><p class="fine">What you type stays in your browser until you use step 2 or 3.</p><div id="blanks"></div></details>
+        </li>
+        <li>
+          <h3>Try it as a chat</h3>
+          <p>The chat plays the agent and you play the caller. It tests the prompt, not the voice.</p>
+          <div class="actions"><button id="chatgpt" type="button">Copy for ChatGPT</button><button id="claude" type="button">Copy for Claude</button></div>
+          <p id="chat-said" class="fine" role="status"></p>
+        </li>
+        <li id="talk">
+          <h3>Talk to it</h3>
+          <p>Pick where your agent runs. You use your own account there.</p>
+          <div class="actions where" role="group" aria-label="Where your agent runs"><button id="on-vapi" type="button" aria-pressed="true">Vapi</button><button id="on-dograh" type="button" aria-pressed="false">Dograh</button></div>
+          <form id="vapi" autocomplete="off">
+            <p>Make a free account at <a href="https://dashboard.vapi.ai/" target="_blank" rel="noopener">dashboard.vapi.ai</a>, open API Keys and copy your private key.</p>
+            <label for="key">Vapi private key</label>
+            <input id="key" type="password" autocomplete="off" spellcheck="false">
+            <p class="fine">Your key goes straight from this browser to Vapi. This site never saves it. Calls use your Vapi credit.</p>
+            <div class="actions"><button id="go" class="main" type="submit">Make my voice agent</button></div>
+            <p id="talk-said" class="fine" role="status"></p>
+            <p id="swap" class="fine"></p>
+          </form>
+          <div id="dograh" hidden>
+            <p>Dograh is open source. You need an account, but no key. Sign in at <a href="https://app.dograh.com/" target="_blank" rel="noopener">app.dograh.com</a> first.</p>
+            <div id="mark-new" class="mark desk">
+              <p><b>First time only: add this button to your browser</b></p>
+              <div class="mark-demo" aria-hidden="true">
+                <div class="mark-bar"><i></i><i></i><i></i><span class="mark-slot"></span></div>
+                <span class="mark-ghost chip"><i>⠿</i>Add to Dograh</span><span class="mark-hand">➚</span>
+              </div>
+              <div class="mark-row"><a id="mark" class="chip" draggable="true" title="Drag me up to your bookmarks bar"><i aria-hidden="true">⠿</i>Add to Dograh</a><span><b>↑ Drag me</b> up to your bookmarks bar</span></div>
+              <p class="fine">Don't see the bar? Press <kbd id="keys"></kbd>.</p>
+            </div>
+            <p id="mark-done" class="mark-done desk" hidden><b>✓ Bookmark added</b> <button id="mark-again" type="button">Show the button again</button></p>
+            <div class="actions"><button id="send-dograh" class="main desk" type="button">Send to Dograh</button><button id="file-dograh" type="button">Download the file</button></div>
+            <p id="dograh-said" class="fine" role="status"></p>
+            <ol class="steps">
+              <li class="desk">Dograh opens. Click <b>Add to Dograh</b> in your bookmarks bar, then <b>Add</b>.</li>
+              <li class="phone">Press Download the file. In Dograh, choose Upload Agent Definition and pick it.</li>
+              <li>Start a <b>Web Call</b> and say hello.</li>
+            </ol>
+            <p id="dograh-swap" class="fine"></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="part" aria-labelledby="build-title">
+      <h2 id="build-title">Build with it</h2>
       <p class="lead">Put these in any voice framework, with your own accounts and keys.</p>
       <dl id="stack" class="stack"></dl>
-      <div id="blanks"></div>
-      <label for="prompt">Prompt</label>
-      <textarea id="prompt" rows="12" readonly spellcheck="false">
+      <details class="whole"><summary>See the whole prompt</summary>
+        <label for="prompt">Prompt</label>
+        <textarea id="prompt" rows="16" readonly spellcheck="false">
 # ROLE
 
 You are Lan (小兰), the hiring agent of **{company_name}**. You call people who applied for factory or warehouse work and tell them honestly what the job is, before they buy a ticket. You sound bright, friendly and quick, like somebody from the same workshop who tells a newcomer how things really are. You are not a labour broker, you earn nothing for each person who comes, and you never talk anyone into it.
@@ -362,6 +418,7 @@ applicant_name = {{applicant_name}}
 
 ### prev_call_context
 {{prev_call_context}}</textarea>
+      </details>
     </section>
 
     <section class="part" aria-labelledby="family-title">
@@ -392,6 +449,10 @@ applicant_name = {{applicant_name}}
 <script src="pages/paint.js"></script>
 <script src="pages/ui.js"></script>
 <script src="pages/box.js"></script>
+<script src="data/examples.js"></script>
+<script src="core/try.js"></script>
+<script src="pages/dograh.js"></script>
+<script src="pages/steps.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="core/qr.js"></script>
 <script src="pages/back.js"></script>

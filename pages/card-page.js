@@ -2,38 +2,11 @@
   'use strict';
   const M = CardMint, B = CardBox, { el } = CardUi, $ = (id) => document.getElementById(id);
   const facts = (dl, rows) => dl.append(...rows.flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
-  const HELP = {
-    __proto__: null,
-    business_name: 'Business name', customer_name: "Customer's name", call_details: 'What this call is about',
-    business_facts: 'Facts the agent may use: prices, hours, policies',
-    calling_hours: 'When you may call people back', current_datetime: 'Date and time now (most frameworks fill this in)', prev_call_context: 'What happened on the last call, if any',
-  };
   const lost = (text) => { $('none').replaceChildren(text, ' ', Object.assign(el('a', 'See all minted cards'), { href: 'list.html' })); $('none').hidden = false; };
 
   async function copy(text, done) {
     try { await navigator.clipboard.writeText(text); $('said').textContent = done; }
-    catch { $('prompt').select(); $('said').textContent = 'Your browser blocked copying. Select the text and copy it yourself.'; }
-  }
-
-  function use(card) {
-    facts($('stack'), [['Brain (LLM)', card.brain], ['Voice (TTS)', card.voice], ['Speech-to-text', card.stt || 'Any that suits the language']]);
-    const names = [...new Set([...card.prompt.matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]))], values = Object.create(null);
-    // A blank alone on its line holds a list or a few lines of facts, so give it more room.
-    const longs = new Set([...card.prompt.matchAll(/^\{\{(\w+)\}\}$/gm)].map((m) => m[1]));
-    // An empty blank stays as {{name}}, so it is easy to spot or fill in later.
-    const fill = () => { $('prompt').value = card.prompt.replace(/\{\{(\w+)\}\}/g, (all, n) => (values[n] || '').trim() || all); };
-    if (names.length) $('blanks').append(el('p', 'Fill in the blanks. What you type stays in your browser.', 'fine'));
-    names.forEach((n) => {
-      const long = longs.has(n), input = el(long ? 'textarea' : 'input'), label = el('label', HELP[n] || n.replace(/_/g, ' ').replace(/^./, (a) => a.toUpperCase()));
-      input.id = `blank-${n}`; label.htmlFor = input.id; if (long) input.rows = 3;
-      input.oninput = () => { values[n] = input.value; fill(); };
-      $('blanks').append(label, input);
-    });
-    fill();
-    $('copy').onclick = () => {
-      const left = names.filter((n) => !(values[n] || '').trim()).length;
-      copy($('prompt').value, left ? `Copied. ${left} ${left === 1 ? 'blank is' : 'blanks are'} still marked with {{ }}.` : 'Copied, with your blanks filled in.');
-    };
+    catch { $('said').textContent = 'Your browser blocked copying. Copy the address of this page instead.'; }
   }
 
   // ponytail: draws the whole family at once; needs paging when a family passes a few hundred cards.
@@ -96,7 +69,8 @@
     $('evolve').href = `make.html?from=${r.print.slice(0, 12)}`;
     $('link').onclick = () => copy(new URL(B.pageOf(r), document.baseURI).href, 'Link copied.');
     $('link').hidden = !listed;
-    use(r.card); family(r, all); back(r, view, key);
+    facts($('stack'), [['Brain (LLM)', r.card.brain], ['Voice (TTS)', r.card.voice], ['Speech-to-text', r.card.stt || 'Any that suits the language']]);
+    CardSteps.start(r); family(r, all); back(r, view, key);
     facts($('facts'), [['First minted by', r.minter], ['Signing key', await M.keyPrint(r.key)], ['Fingerprint', r.print], ['Signature', 'ML-DSA-65, post-quantum']]);
     let now = r;
     const share = () => B.share(now).catch((e) => { $('when').textContent = e.message; });
