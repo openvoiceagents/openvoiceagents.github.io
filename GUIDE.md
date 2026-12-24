@@ -34,7 +34,7 @@ The first time, you also get a key file. **Keep it private and safe.** It proves
 
 No one owns the list. Copy this project, keep your own cards in it, and put it online with any static host. On GitHub, fork it and turn on Pages.
 
-**Give it a web address of its own.** Projects that share one address, such as `yourname.github.io`, also share saved signing keys. [SECURITY.md](SECURITY.md) has the full list. Change the `og:image` address in the HTML files to yours too: it's the picture shown when someone shares a link.
+**Give it a web address of its own.** Projects that share one address, such as `yourname.github.io`, also share saved signing keys. [SECURITY.md](SECURITY.md) has the full list. Change `openvoiceagents.github.io` to your address in the HTML files, `robots.txt` and `sitemap.xml` too, so search engines and shared links lead to your copy.
 
     node list.js add my.card.json          # check a card and add it to your list
     node list.js join ../someone-elses     # bring in cards from another copy

@@ -18,7 +18,7 @@
     const worker = await text('scan-worker.js'), files = [...worker.matchAll(/'([\w/-]+\.js)'/g)].map((m) => m[1]);
     const job = safe([...await Promise.all(files.map(text)), worker.replace(/^importScripts\(.*\n/m, '')].join('\n;\n'));
     // Links to the site go. The file has to stand alone.
-    page = swap(page, /<nav[^]*?<\/nav>\n/, ''); page = swap(page, /<link rel="icon".*\n/, '');
+    page = swap(page, /<nav[^]*?<\/nav>\n/, ''); page = swap(page, /<link rel="canonical"[^]*?<link rel="icon".*\n/, '');
     page = swap(page, /<p [^>]*data-site>.*<\/p>\n/, ''); page = page.replace(/ data-site>/g, ' hidden>');
     // The reader's code is inside it, and it may not contact anything at all.
     page = swap(page, /(Content-Security-Policy" content=")[^"]*/, `Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; base-uri 'none'; form-action 'none'`);
